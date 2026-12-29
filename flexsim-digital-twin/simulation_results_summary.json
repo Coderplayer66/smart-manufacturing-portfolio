@@ -1,0 +1,97 @@
+{
+  "shift_window": "08:00 - 22:00 (50,400 seconds / 14 hours)",
+  "asrs_vehicles": 2,
+  "asrs_kinematics": {
+    "max_speed_m_s": 4.0,
+    "acceleration_m_s2": 3.0
+  },
+  "queue_capacities": {
+    "global_default": 50,
+    "rack_front_queues": 100
+  },
+  "source_productive_pct": {
+    "Source1": 100.0,
+    "Source2": 100.0,
+    "Source3": 100.0,
+    "blocked_events": 0
+  },
+  "financial_outcomes": {
+    "fixed_cost": -13710,
+    "variable_cost": -29748,
+    "gross_revenue": 113400,
+    "net_profit": 69942,
+    "net_profit_margin_pct": 61.68
+  },
+  "stations": [
+    {
+      "station": "Tube Cutting",
+      "subsystem": "Line A (Frame)",
+      "distribution_level3": "extremevalue1a(0, 10)",
+      "level1_cost": -5000,
+      "level2_cost": -2000,
+      "level3_cost": -1000,
+      "selected_level": 3,
+      "active_utilization_pct": 41.11
+    },
+    {
+      "station": "Welding",
+      "subsystem": "Line A (Frame)",
+      "distribution_level3": "beta(0, 20, 2, 5)",
+      "level1_cost": -3000,
+      "level2_cost": -1200,
+      "level3_cost": -800,
+      "selected_level": 3,
+      "active_utilization_pct": 29.45
+    },
+    {
+      "station": "Painting",
+      "subsystem": "Line A (Frame)",
+      "distribution_level3": "extremevalue1a(0, 15)",
+      "level1_cost": -4000,
+      "level2_cost": -3000,
+      "level3_cost": -2000,
+      "selected_level": 3,
+      "active_utilization_pct": 78.34
+    },
+    {
+      "station": "Fabric Cutting",
+      "subsystem": "Line B (Fabric)",
+      "distribution_level3": "lognormal2(0, 15, 0.2)",
+      "level1_cost": -6000,
+      "level2_cost": -4000,
+      "level3_cost": -2000,
+      "selected_level": 3,
+      "active_utilization_pct": 55.0
+    },
+    {
+      "station": "Sewing",
+      "subsystem": "Line B (Fabric)",
+      "distribution_level3": "poisson(8)",
+      "level1_cost": -5000,
+      "level2_cost": -3000,
+      "level3_cost": -1000,
+      "selected_level": 3,
+      "active_utilization_pct": 38.0
+    },
+    {
+      "station": "Pre-Assembly",
+      "subsystem": "Line C (Assembly)",
+      "distribution_level3": "normal(9, 2)",
+      "level1_cost": -6000,
+      "level2_cost": -3000,
+      "level3_cost": -1000,
+      "selected_level": 3,
+      "active_utilization_pct": 43.8
+    },
+    {
+      "station": "Final Assembly",
+      "subsystem": "Line C (Assembly)",
+      "distribution_level3": "lognormalmeanstdev(7, 3)",
+      "level1_cost": -7000,
+      "level2_cost": -5000,
+      "level3_cost": -3000,
+      "selected_level": 3,
+      "active_utilization_pct": 67.86
+    }
+  ]
+}

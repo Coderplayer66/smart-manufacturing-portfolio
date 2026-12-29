@@ -1,0 +1,8 @@
+station,subsystem,distribution_level3,level1_cost,level2_cost,level3_cost,selected_level,active_utilization_pct
+Tube Cutting,Line A (Frame),"extremevalue1a(0, 10)",-5000,-2000,-1000,3,41.11
+Welding,Line A (Frame),"beta(0, 20, 2, 5)",-3000,-1200,-800,3,29.45
+Painting,Line A (Frame),"extremevalue1a(0, 15)",-4000,-3000,-2000,3,78.34
+Fabric Cutting,Line B (Fabric),"lognormal2(0, 15, 0.2)",-6000,-4000,-2000,3,55.0
+Sewing,Line B (Fabric),poisson(8),-5000,-3000,-1000,3,38.0
+Pre-Assembly,Line C (Assembly),"normal(9, 2)",-6000,-3000,-1000,3,43.8
+Final Assembly,Line C (Assembly),"lognormalmeanstdev(7, 3)",-7000,-5000,-3000,3,67.86
