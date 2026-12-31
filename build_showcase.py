@@ -99,7 +99,7 @@ def render_html() -> str:
   <title>Zhikang Xu | Smart Manufacturing, Edge AI &amp; Machine Vision Portfolio</title>
   <meta name="description" content="Engineering portfolio of Zhikang Xu: OpenCV &amp; DeepSeek AI Agent metal casting inspection (90.21% F1, 10.2 ms), Raspberry Pi 5 + Hailo-8L multi-bus edge NPU prototype (30.01 FPS baseline), and FlexSim 3D discrete-event production line simulation.">
   <meta property="og:title" content="Zhikang Xu | Smart Manufacturing, Edge AI &amp; Machine Vision Portfolio">
-  <meta property="og:description" content="Deployable machine vision inspection, Raspberry Pi 5 + Hailo-8L edge AI sensing, and FlexSim 3D discrete-event production line optimization backed by 2.5 years of hardware NPI/DVT execution.">
+  <meta property="og:description" content="Deployable machine vision inspection, Raspberry Pi 5 + Hailo-8L multi-bus edge AI sensing, and FlexSim 3D discrete-event production line optimization.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://coderplayer66.github.io/smart-manufacturing-portfolio/">
   <link rel="stylesheet" href="assets/style.css">
@@ -115,7 +115,6 @@ def render_html() -> str:
         <a href="#project-vision">01 Vision &amp; AI Agent</a>
         <a href="#project-rpi">02 Raspberry Pi 5 CPS</a>
         <a href="#project-flexsim">03 FlexSim DES Model</a>
-        <a href="#industrial-foundation">Industrial NPI/DVT</a>
         <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio" target="_blank" rel="noopener">GitHub Repo</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -129,16 +128,13 @@ def render_html() -> str:
         <span class="eyebrow">R&amp;D Engineering Portfolio &middot; Hardware, Vision &amp; Smart Manufacturing</span>
         <h1>Edge AI Sensing, Optical Defect Inspection &amp; Digital Production Line Optimization</h1>
         <p class="hero-lead">
-          MSc student in Industrial Logistics Systems at The Hong Kong Polytechnic University (PolyU) with
-          <strong>2.5 years of full-lifecycle mechanical NPI/DVT engineering</strong> across commercial DLP 3D printers
-          (HeyGears) and injection molding machinery (Yizumi). Focused on bridging physical hardware, real-time computer vision,
-          and discrete-event factory simulation with reproducible metrics.
+          Selected engineering projects bridging physical hardware, real-time computer vision, and discrete-event factory simulation &mdash; each backed by executable Python benchmarks, hardware bus schematics, offline tests, and verifiable repository ledgers.
         </p>
 
         <div class="capability-row" aria-label="Core Engineering Domains">
           <span class="cap-pill">Machine Vision &amp; LLM QA Agent (Python / OpenCV / DeepSeek)</span>
           <span class="cap-pill">Edge AI &amp; Embedded Sensing (Raspberry Pi 5 / Hailo-8L / SPI &amp; I2C)</span>
-          <span class="cap-pill">Factory DES Modeling &amp; Hardware DVT (FlexSim / SolidWorks / Metrology)</span>
+          <span class="cap-pill">3D Discrete-Event Factory Simulation (FlexSim / Dual-ASRS / Queueing)</span>
         </div>
 
         <div class="hero-actions">
@@ -163,11 +159,6 @@ def render_html() -> str:
             <div class="kpi-val">+{fin['simulated_operating_surplus']:,} Sim. Surplus</div>
             <div class="kpi-label">FlexSim 3D DES Factory Model</div>
             <div class="kpi-meta">{fin['model_operating_margin_pct']:.2f}% model margin (direct cost basis) &amp; 0% source blocking across 7 stations (50,400 s / 14-hr dual-shift)</div>
-          </a>
-          <a class="kpi-card" href="#industrial-foundation">
-            <div class="kpi-val">2.5 Yrs &middot; 3 Launches</div>
-            <div class="kpi-label">Industrial Hardware NPI &amp; DVT</div>
-            <div class="kpi-meta">&gt;30% DLP build-plate flatness gain at HeyGears &amp; +25% modular BOM efficiency at Yizumi</div>
           </a>
         </div>
       </div>
@@ -752,7 +743,7 @@ def render_html() -> str:
 
           <footer class="case-footer">
             <div class="repro-inline">
-              <strong>Verify Ledger Integrity:</strong> <code>python3 raspberry-pi-cps/tests/test_cps_logic.py</code> (validates P&amp;L reconciliation &amp; 7-station CSV)
+              <strong>Verify Ledger Integrity:</strong> <code>python3 -m unittest -v raspberry-pi-cps/tests/test_cps_logic.py</code> (validates economic reconciliation &amp; 7-station CSV)
             </div>
             <div class="card-links" style="border:none;padding:0;">
               <a class="btn btn-primary" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/flexsim-digital-twin/station_parameters_and_utilization.csv" target="_blank" rel="noopener">View Workstation Parameters CSV &nearr;</a>
@@ -762,48 +753,13 @@ def render_html() -> str:
         </article>
       </div>
     </section>
-
-    <!-- Industrial Hardware R&D Foundation -->
-    <section id="industrial-foundation" class="experience-section" aria-labelledby="exp-heading">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="exp-heading">Industrial Hardware NPI &amp; DVT Foundation (2.5 Years)</h2>
-          <p>Full-lifecycle mechanical R&amp;D experience grounding software and edge-AI prototypes in manufacturable hardware.</p>
-        </div>
-        <div class="exp-grid">
-          <article class="exp-card">
-            <div class="exp-top">
-              <h3>HeyGears Technology</h3>
-              <span class="exp-date">Jul 2022 &ndash; Dec 2023 &middot; Guangzhou</span>
-            </div>
-            <div class="exp-role">Mechanical Engineer (Commercial DLP 3D Printing Systems)</div>
-            <ul>
-              <li>Delivered <strong>3 commercial DLP 3D-printer launches</strong> end-to-end from 3D CAD structural design through EVT, DVT, PVT, and mass-production transfer with <code>&gt;95%</code> schedule adherence.</li>
-              <li>Improved optical-mechanical build-plate flatness by <strong>&gt;30%</strong> using laser/image coordinate metrology, tolerance stack-up analysis, and FMEA root-cause closure on resin-vat peeling mechanisms.</li>
-            </ul>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-top">
-              <h3>Yizumi Precision Machinery</h3>
-              <span class="exp-date">Jul 2021 &ndash; Jul 2022 &middot; Foshan</span>
-            </div>
-            <div class="exp-role">R&amp;D Technical Engineer (Injection Molding Equipment)</div>
-            <ul>
-              <li>Standardized parameterized modular sub-assemblies and engineering BOM structures across multi-tonnage injection molding machines, improving configuration turnover efficiency by <strong>25%</strong>.</li>
-              <li>Executed precision structural assembly validation, hydraulic/mechanical tolerance verification, and cross-departmental DFM issue resolution on shop-floor prototypes.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Footer -->
   <footer id="contact" class="site-footer">
     <div class="container footer-inner">
       <div class="footer-note">
-        <strong>Evidence &amp; Reproducibility Standard:</strong> Every quantitative claim on this page maps to an executable Python benchmark, offline unit test, or exported simulation table in the public repository. Academic and personal R&amp;D prototypes are explicitly scoped alongside industrial employment history.
+        <strong>Evidence &amp; Reproducibility Standard:</strong> Every quantitative claim on this page maps to an executable Python benchmark, hardware-agnostic unit test, or exported simulation table in the public repository.
       </div>
       <div class="footer-links" aria-label="Contact Links">
         <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
