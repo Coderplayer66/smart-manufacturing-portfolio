@@ -2,7 +2,7 @@
 
 **Live Engineering Showcase:** [https://coderplayer66.github.io/smart-manufacturing-portfolio/](https://coderplayer66.github.io/smart-manufacturing-portfolio/)
 
-Focused engineering portfolio by **Zhikang Xu** covering computer-vision optical quality inspection, embedded multi-bus sensing and edge-AI throughput benchmarking on Raspberry Pi 5 + Hailo-8L, and discrete-event digital production line optimization in FlexSim.
+Focused engineering portfolio by **Zhikang Xu** covering computer-vision optical quality inspection, embedded multi-bus sensing and edge-AI throughput benchmarking on Raspberry Pi 5 + Hailo-8L, and 3D discrete-event production line optimization in FlexSim.
 
 ## Featured Engineering Case Studies
 
@@ -10,7 +10,7 @@ Focused engineering portfolio by **Zhikang Xu** covering computer-vision optical
 |---|---|---|---|---|
 | **01** | **Machine Vision QA & AI Agent Analysis System for Metal Castings** | Python, OpenCV, DeepSeek API, Streamlit, Pytest | **86.88% Acc / 91.15% Recall / 90.21% F1** on `n = 800` held-out `512x512` pump castings at **10.2 ms/img** (CPU) | [Live Demo](https://coderplayer66.github.io/industrial-vision-qc/) · [Repo](https://github.com/Coderplayer66/industrial-vision-qc) |
 | **02** | **Raspberry Pi 5 + Hailo-8L Multi-Bus Sensing & Edge NPU Prototype** | Raspberry Pi 5, Hailo-8L NPU, SPI PN532 NFC, Sense HAT v2 (I2C), Picamera2, Pytest | **30.01 FPS** Model Zoo PCIe/CSI-2 NPU baseline, SPI-isolated PN532 NFC polling, `1.5°C` hysteresis thermal control & hardware-agnostic mocked unit tests | [`raspberry-pi-cps/`](./raspberry-pi-cps/) |
-| **03** | **Folding Frame & Fabric Production Line Digital Twin (FlexSim)** | FlexSim DES, Dual-ASRS Logistics, Stochastic Queueing, Bottleneck & Profit Analysis | **+69,942 shift net profit** (`61.68%` net margin) & **0% source blocking** across 7 stochastic workstations (`50,400 s` shift) | [`flexsim-digital-twin/`](./flexsim-digital-twin/) |
+| **03** | **Folding Frame & Fabric Production Line 3D DES Model (FlexSim)** | FlexSim 3D DES, Dual-ASRS Logistics, Stochastic Queueing, Bottleneck & Cost Analysis | **+69,942 sim. operating surplus** (`61.68%` model margin, direct cost basis) & **0% source blocking** across 7 stations (`50,400 s` / 14-hr dual-shift) | [`flexsim-digital-twin/`](./flexsim-digital-twin/) |
 
 ## Repository Structure
 
@@ -22,7 +22,7 @@ smart-manufacturing-portfolio/
 │       ├── style.css
 │       ├── vision/                      # Polar AOI pipeline strip, 800-casting confusion/sensitivity & sample outputs
 │       ├── rpi/                         # Raspberry Pi 5 + Hailo-8L bench photos, 30.01 FPS NPU baseline, SPI NFC & Sense HAT v2
-│       └── flexsim/                     # 3D FlexSim digital twin snapshot & 7-station utilization/profit chart
+│       └── flexsim/                     # 3D FlexSim DES layout snapshot & 7-station utilization/economic chart
 ├── raspberry-pi-cps/
 │   ├── src/                             # Sanitized Python hardware control, SPI NFC, QR/Barcode & telemetry scripts
 │   └── tests/test_cps_logic.py          # Hardware-agnostic Pytest/unittest suite (mocked sensors, hysteresis deadband, FlexSim ledger)

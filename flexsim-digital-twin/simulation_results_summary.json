@@ -1,5 +1,6 @@
 {
-  "shift_window": "08:00 - 22:00 (50,400 seconds / 14 hours)",
+  "operating_window": "08:00 - 22:00 (50,400 seconds / 14-hr dual-shift operating window)",
+  "model_type": "Offline 3D Discrete-Event Simulation (DES), digital-twin-ready architecture",
   "asrs_vehicles": 2,
   "asrs_kinematics": {
     "max_speed_m_s": 4.0,
@@ -16,11 +17,13 @@
     "blocked_events": 0
   },
   "financial_outcomes": {
+    "currency_unit": "simulation currency units",
+    "accounting_basis": "direct machine-tier fixed cost + variable material cost (excludes plant overhead, labor payroll, utilities, and ASRS CapEx depreciation)",
     "fixed_cost": -13710,
     "variable_cost": -29748,
     "gross_revenue": 113400,
-    "net_profit": 69942,
-    "net_profit_margin_pct": 61.68
+    "simulated_operating_surplus": 69942,
+    "model_operating_margin_pct": 61.68
   },
   "stations": [
     {

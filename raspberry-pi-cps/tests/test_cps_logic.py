@@ -108,15 +108,20 @@ class TestHardwareAgnosticThermalController(unittest.TestCase):
         self.assertEqual(thermal.HYSTERESIS, 1.5)
 
 
-class TestFlexSimDigitalTwinArtifacts(unittest.TestCase):
-    def test_shift_financial_reconciliation_and_workstations(self) -> None:
+class TestFlexSimDESArtifacts(unittest.TestCase):
+    def test_operating_window_financial_reconciliation_and_workstations(self) -> None:
         summary = json.loads((FLEX_DIR / "simulation_results_summary.json").read_text(encoding="utf-8"))
         fin = summary["financial_outcomes"]
         self.assertEqual(
             fin["gross_revenue"] + fin["fixed_cost"] + fin["variable_cost"],
-            fin["net_profit"],
+            fin["simulated_operating_surplus"],
         )
-        self.assertEqual(fin["net_profit"], 69942)
+        self.assertEqual(fin["simulated_operating_surplus"], 69942)
+        self.assertAlmostEqual(
+            100.0 * fin["simulated_operating_surplus"] / fin["gross_revenue"],
+            fin["model_operating_margin_pct"],
+            places=2,
+        )
         self.assertEqual(summary["source_productive_pct"]["blocked_events"], 0)
 
         with (FLEX_DIR / "station_parameters_and_utilization.csv").open(encoding="utf-8") as f:
