@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study 03: FlexSim 3D DES Factory Model | Zhikang Xu</title>
+  <meta name="description" content="FlexSim 3D discrete-event production line simulation (digital-twin-ready architecture) with dual ASRS cranes, 7 stochastic workstations, 0% source blocking, and +69,942 simulation currency units operating surplus across a 50,400 s dual-shift window.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="article-container topbar-inner">
+      <a class="back-link" href="../index.html">&larr; All Projects</a>
+      <nav class="nav-links" aria-label="Case Study Navigation">
+        <a href="casting-vision-qa.html">01 Vision QA</a>
+        <a href="raspberry-pi-edge-cps.html">02 Raspberry Pi 5</a>
+        <a href="flexsim-factory-des.html" class="active">03 FlexSim DES</a>
+        <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio" target="_blank" rel="noopener">GitHub &nearr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="article-hero">
+      <div class="article-container">
+        <div class="article-kicker">
+          <span class="eyebrow" style="margin:0;">Case Study 03 &middot; 3D Discrete-Event Simulation (DES) &amp; Bottleneck Optimization</span>
+          <span class="flagship-scope">PolyU Industrial Engineering Simulation &middot; 50,400 s (14-Hr Dual-Shift Window)</span>
+        </div>
+        <h1>Folding Chair / Frame Production Line 3D DES &amp; Digital-Twin-Ready Factory Model</h1>
+        <div class="verdict-callout">
+          <strong>30-Second Verdict:</strong> Built and optimized a 3D discrete-event simulation (<strong>DES</strong>) model with a digital-twin-ready telemetry layer in <strong>FlexSim</strong> covering tubular metal frame fabrication, fabric cutting/sewing, dual-ASRS automated rack retrieval, and operator-dispatched final assembly across a <strong>50,400 s (14-hr dual-shift operating window, 08:00&ndash;22:00)</strong>. Upgrading ASRS logistics and workstation tiers eliminated upstream blocking (<strong>100.00% productive state across all 3 material sources</strong>) and achieved <strong>+69,942 simulation currency units in operating surplus (61.68% model margin on 113,400 gross revenue, direct tier &amp; variable cost basis)</strong>.
+        </div>
+
+        <div class="article-metrics">
+          <div class="article-metric-box">
+            <div class="article-metric-val">+69,942</div>
+            <div class="article-metric-lbl">Sim. Operating Surplus (Units)</div>
+          </div>
+          <div class="article-metric-box">
+            <div class="article-metric-val">61.68%</div>
+            <div class="article-metric-lbl">Model Margin (Direct Cost Basis)</div>
+          </div>
+          <div class="article-metric-box">
+            <div class="article-metric-val">0% Blocked</div>
+            <div class="article-metric-lbl">All 3 Stochastic Sources</div>
+          </div>
+          <div class="article-metric-box">
+            <div class="article-metric-val">78.34% Peak</div>
+            <div class="article-metric-lbl">Painting Bottleneck Active Share</div>
+          </div>
+        </div>
+
+        <div class="toc-bar">
+          <div class="toc-links">
+            <a href="#simulation-view">3D Model &amp; Economics</a>
+            <a href="#strategy">Optimization Strategy</a>
+            <a href="#topology">Material Flow</a>
+            <a href="#stations">7-Station Parameters</a>
+            <a href="#assumptions">Assumptions &amp; Scope</a>
+          </div>
+          <div class="flagship-cta">
+            <a class="btn btn-primary" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/flexsim-digital-twin/station_parameters_and_utilization.csv" target="_blank" rel="noopener">Station CSV &nearr;</a>
+            <a class="btn" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/flexsim-digital-twin/simulation_results_summary.json" target="_blank" rel="noopener">Ledger JSON &nearr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulation-view" class="article-section">
+      <div class="article-container">
+        <div class="section-label">Simulation Evidence &middot; Click Any Figure to Enlarge</div>
+        <h2>3D Factory Layout, State Telemetry &amp; 14-Hr Model Economics</h2>
+
+        <figure class="figure-stage">
+          <div class="figure-frame">
+            <img src="../assets/flexsim/flexsim_3d_digital_twin.png" alt="FlexSim 3D discrete-event simulation view at 50,400 seconds showing dual ASRS racks, 100% productive state across Source 1 to 3, and 7-machine state bars" data-zoomable data-caption="FlexSim 3D DES Snapshot at t = 50,400 s (14-hr dual-shift window, 08:00-22:00): 100.00% productive state across Source 1-3 and per-station utilization bars.">
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <figcaption class="fig-caption">
+            <strong>What this tells you (3D DES Layout &amp; State Telemetry):</strong> End-of-window snapshot at <code>t = 50,400 s</code> (<code>14-hr dual-shift window, 08:00&ndash;22:00</code>) with all 7 machines at Performance Level 3. <code>State Bar 1</code> confirms <strong>100.00% productive state across Source 1, Source 2, and Source 3</strong> (zero upstream blocking), while the lower <code>State Bar</code> breaks down active, idle, collecting, and transport-wait shares.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-stage">
+          <div class="figure-frame">
+            <img src="../assets/flexsim/fig2_flexsim_utilization_profit.png" alt="Two-panel chart showing 7-workstation active utilization percentages and 14-hour model economic outcome of +69,942 simulation currency units" loading="lazy" data-zoomable data-caption="7-Workstation Active Utilization & 14-Hr Model Economics: Painting (78.34%) and Final Assembly (67.86%) govern line throughput; +69,942 simulation currency units operating surplus (61.68% direct margin).">
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <figcaption class="fig-caption">
+            <strong>What this tells you (Capacity &amp; Model Economic Ledger):</strong> <code>Painting</code> (<code>78.34%</code>) and <code>Final Assembly</code> (<code>67.86%</code>) govern line throughput, whereas <code>Welding</code> (<code>29.45%</code>) and <code>Sewing</code> (<code>38.00%</code>) retain substantial surge capacity. Gross model revenue of <code>113,400</code> minus parameterized machine-tier fixed costs (<code>-13,710</code>) and variable material costs (<code>-29,748</code>) yields <strong>+69,942 simulation currency units in operating surplus (61.68% model margin, direct cost basis)</strong>.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="strategy" class="article-section">
+      <div class="article-container">
+        <div class="section-label">Industrial Engineering Logic</div>
+        <h2>Bottleneck Problem &amp; Dual-ASRS Optimization Strategy</h2>
+        <div class="two-col">
+          <div class="prose">
+            <h3>1. Convergent Material Streams</h3>
+            <p>
+              Folding frame-and-fabric products require tight synchronization across three heterogeneous streams converging into final assembly:
+            </p>
+            <ul>
+              <li><strong>Line A (Tubular Metal Frame):</strong> Steel tubing (<code>Source 1</code>) &rarr; robotic <code>Tube Cutting</code> &rarr; robotic <code>Welding</code> &rarr; operator-tended <code>Painting</code> &rarr; <code>Drying Rack</code>.</li>
+              <li><strong>Line B (Sewn Fabric Body):</strong> Textile roll input (<code>Source 2</code>) &rarr; <code>Fabric Cutting</code> &rarr; <code>Sewing</code>.</li>
+              <li><strong>ASRS Hardware &amp; Line C Assembly:</strong> Hubs and fasteners (<code>Source 3</code>) stored in high-bay racks feeding <code>Pre-Assembly</code> and 5-operator <code>Final Assembly</code>. Under baseline single-crane logistics, retrieval latency starved downstream assembly.</li>
+            </ul>
+          </div>
+          <div class="prose">
+            <h3>2. Logistics &amp; Cost-Capacity Levers</h3>
+            <ul>
+              <li><strong>Dual Rack-Dedicated ASRS Cranes:</strong> Expanded automated retrieval from 1 shared vehicle to <strong>2 dedicated ASRS cranes</strong> (1 per aisle) tuned to <code>v_max = 4.0 m/s</code> and <code>a = 3.0 m/s&sup2;</code>.</li>
+              <li><strong>Decoupling Buffer Allocation:</strong> Set global buffer queues to capacity <code>50</code> while doubling rack-front staging buffers (<code>Queue_Hubs</code>, <code>Queue_Hardware</code>) to <strong>capacity <code>100</code></strong> to absorb stochastic <code>pareto</code> and <code>exponential</code> arrival bursts.</li>
+              <li><strong>3-Tier Equipment Cost Trade-Off:</strong> Parameterized all 7 workstations across Performance Levels 1&ndash;3 via trigger-linked cost tables to evaluate feasibility (0% blocking) and economic surplus jointly.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="topology" class="article-section">
+      <div class="article-container">
+        <div class="section-label">Process Topology</div>
+        <h2>Four-Subsystem Convergent Material Flow &amp; Buffers</h2>
+        <div class="svg-stage">
+          <svg viewBox="0 0 960 212" role="img" aria-label="FlexSim four-subsystem folding frame and fabric production line topology converging into Pre-Assembly and Final Assembly">
+            <rect x="14" y="14" width="132" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="80" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Source 1 (Tubes)</text>
+            <text x="80" y="52" text-anchor="middle" font-size="9.5" fill="#0369a1">lognormal2 &middot; 100% Prod.</text>
+
+            <line x1="146" y1="39" x2="170" y2="39" stroke="#475569" stroke-width="1.8"/>
+            <rect x="170" y="14" width="132" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="236" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Cut &rarr; Weld</text>
+            <text x="236" y="52" text-anchor="middle" font-size="9.5" fill="#475569">41.11% &middot; 29.45% Active</text>
+
+            <line x1="302" y1="39" x2="326" y2="39" stroke="#d97706" stroke-width="1.8"/>
+            <rect x="326" y="14" width="154" height="50" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+            <text x="403" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Painting + Dry Rack</text>
+            <text x="403" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">78.34% Active (Peak)</text>
+
+            <rect x="14" y="82" width="132" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="80" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Source 2 (Fabric)</text>
+            <text x="80" y="120" text-anchor="middle" font-size="9.5" fill="#0369a1">pareto(20,20) &middot; 100%</text>
+
+            <line x1="146" y1="107" x2="170" y2="107" stroke="#475569" stroke-width="1.8"/>
+            <rect x="170" y="82" width="150" height="50" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4"/>
+            <text x="245" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Fabric Cutting</text>
+            <text x="245" y="120" text-anchor="middle" font-size="9.5" fill="#0369a1">55.00% Active</text>
+
+            <line x1="320" y1="107" x2="346" y2="107" stroke="#475569" stroke-width="1.8"/>
+            <rect x="346" y="82" width="134" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="413" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Sewing Station</text>
+            <text x="413" y="120" text-anchor="middle" font-size="9.5" fill="#475569">poisson(8) &middot; 38.00%</text>
+
+            <rect x="14" y="150" width="132" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="80" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Source 3 (Parts)</text>
+            <text x="80" y="188" text-anchor="middle" font-size="9.5" fill="#0369a1">exponential(21) &middot; 100%</text>
+
+            <line x1="146" y1="175" x2="170" y2="175" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="170" y="150" width="310" height="50" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="325" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Dual High-Bay Racks + 2 Dedicated ASRS Cranes</text>
+            <text x="325" y="188" text-anchor="middle" font-size="9.5" fill="#0369a1">4.0 m/s, 3.0 m/s&sup2; &middot; Rack Staging Queues Cap = 100</text>
+
+            <line x1="480" y1="39" x2="544" y2="96" stroke="#475569" stroke-width="1.8"/>
+            <line x1="480" y1="107" x2="544" y2="107" stroke="#475569" stroke-width="1.8"/>
+            <line x1="480" y1="175" x2="544" y2="118" stroke="#0284c7" stroke-width="1.8"/>
+
+            <rect x="544" y="76" width="156" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="622" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Pre-Assembly</text>
+            <text x="622" y="120" text-anchor="middle" font-size="10" fill="#475569">normal(9,2) &middot; 43.80% Active</text>
+
+            <line x1="700" y1="107" x2="730" y2="107" stroke="#d97706" stroke-width="2"/>
+            <polygon points="730,102 740,107 730,112" fill="#d97706"/>
+
+            <rect x="742" y="64" width="204" height="86" rx="8" fill="#0f172a" stroke="#0f172a"/>
+            <text x="844" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Final Assembly + 5 Operators</text>
+            <text x="844" y="111" text-anchor="middle" font-size="10.5" fill="#fcd34d">67.86% Active &middot; Dispatcher1</text>
+            <text x="844" y="130" text-anchor="middle" font-size="10.5" fill="#bae6fd">Sim. Surplus: +69,942 units (61.68%)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="stations" class="article-section">
+      <div class="article-container">
+        <div class="section-label">Model Parameter Table</div>
+        <h2>7-Workstation Stochastic Distributions, Tier Costs &amp; Utilization</h2>
+        <div class="table-wrap">
+          <table aria-label="FlexSim 7-Workstation Stochastic Parameters, Investment Tiers, and Utilization">
+            <thead>
+              <tr>
+                <th>Workstation</th>
+                <th>Subsystem</th>
+                <th>Stochastic Processing Time (s)</th>
+                <th class="num-right">Tier Cost (L1 / L2 / L3)</th>
+                <th class="num-right">Selected Tier</th>
+                <th class="num-right">Active Share</th>
+                <th>Capacity Diagnostic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Tube Cutting</td><td>Line A (Frame)</td><td><code>extremevalue1a(0, 10)</code></td><td class="num-right">-5,000 / -2,000 / -1,000</td><td class="num-right">Level 3</td><td class="num-right">41.11%</td><td>Balanced capacity headroom (< 60% active)</td></tr>
+<tr><td>Welding</td><td>Line A (Frame)</td><td><code>beta(0, 20, 2, 5)</code></td><td class="num-right">-3,000 / -1,200 / -800</td><td class="num-right">Level 3</td><td class="num-right">29.45%</td><td>Balanced capacity headroom (< 60% active)</td></tr>
+<tr class="highlight-row"><td>Painting</td><td>Line A (Frame)</td><td><code>extremevalue1a(0, 15)</code></td><td class="num-right">-4,000 / -3,000 / -2,000</td><td class="num-right">Level 3</td><td class="num-right">78.34%</td><td>Primary upstream bottleneck (highest active share)</td></tr>
+<tr><td>Fabric Cutting</td><td>Line B (Fabric)</td><td><code>lognormal2(0, 15, 0.2)</code></td><td class="num-right">-6,000 / -4,000 / -2,000</td><td class="num-right">Level 3</td><td class="num-right">55.00%</td><td>Balanced capacity headroom (< 60% active)</td></tr>
+<tr><td>Sewing</td><td>Line B (Fabric)</td><td><code>poisson(8)</code></td><td class="num-right">-5,000 / -3,000 / -1,000</td><td class="num-right">Level 3</td><td class="num-right">38.00%</td><td>Balanced capacity headroom (< 60% active)</td></tr>
+<tr><td>Pre-Assembly</td><td>Line C (Assembly)</td><td><code>normal(9, 2)</code></td><td class="num-right">-6,000 / -3,000 / -1,000</td><td class="num-right">Level 3</td><td class="num-right">43.80%</td><td>Balanced capacity headroom (< 60% active)</td></tr>
+<tr class="highlight-row"><td>Final Assembly</td><td>Line C (Assembly)</td><td><code>lognormalmeanstdev(7, 3)</code></td><td class="num-right">-7,000 / -5,000 / -3,000</td><td class="num-right">Level 3</td><td class="num-right">67.86%</td><td>Downstream convergence bottleneck</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="assumptions" class="article-section">
+      <div class="article-container">
+        <div class="section-label">Engineering Honesty &amp; Verification</div>
+        <h2>Modeling Assumptions &amp; Scope</h2>
+        <div class="tradeoff-box" style="margin-bottom:1.35rem;">
+          <ul>
+            <li><strong>Offline DES &amp; Financial Basis:</strong> This model runs as an offline stochastic discrete-event simulation with standardized CSV/JSON outputs (digital-twin-ready architecture rather than live PLC/MES telemetry; closed-loop deployment requires OPC-UA/MQTT ingestion). The reported <code>61.68%</code> model operating margin (<code>+69,942</code> simulation currency units) reflects direct parameterized machine-tier fixed costs (<code>-13,710</code>) and variable material costs (<code>-29,748</code>), excluding plant overhead, labor payroll, utilities, and dual-ASRS CapEx depreciation.</li>
+            <li><strong>Operational &amp; Statistical Boundaries:</strong> Zero source blocking depends on the configured inter-station buffer capacities (<code>50</code> global / <code>100</code> rack-front) over a single <code>50,400 s</code> (14-hr dual-shift) run without unscheduled breakdowns (MTBF/MTTR) or setup changeovers. Future work can run multi-seed replications via FlexSim Experimenter and evaluate mixed equipment tiers (e.g., stepping down <code>Welding</code> from Level 3 to Level 2) to establish confidence bounds and refine capital efficiency.</li>
+          </ul>
+        </div>
+
+        <div class="repro-bar">
+          <div class="repro-cmd">
+            <strong>Verify Ledger Integrity:</strong> <code>python3 -m unittest -v raspberry-pi-cps/tests/test_cps_logic.py</code> (validates economic reconciliation &amp; 7-station CSV)
+          </div>
+          <div class="flagship-cta">
+            <a class="btn btn-primary" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/flexsim-digital-twin/station_parameters_and_utilization.csv" target="_blank" rel="noopener">Station CSV &nearr;</a>
+            <a class="btn" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/flexsim-digital-twin/simulation_results_summary.json" target="_blank" rel="noopener">Ledger JSON &nearr;</a>
+          </div>
+        </div>
+
+        <nav class="pager-nav" aria-label="Case Study Pagination">
+          <a class="pager-link" href="raspberry-pi-edge-cps.html">
+            <div class="pager-dir">&larr; Previous Case Study</div>
+            <div class="pager-title">02 &middot; Raspberry Pi 5 + Hailo-8L Multi-Bus CPS</div>
+          </a>
+          <a class="pager-link next" href="../index.html">
+            <div class="pager-dir">Overview &rarr;</div>
+            <div class="pager-title">Back to All Projects</div>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <strong>Zhikang Xu</strong> &middot; Hardware, Machine Vision &amp; Smart Manufacturing Portfolio
+      </div>
+      <div class="footer-links" aria-label="Contact Links">
+        <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+        <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/lightbox.js"></script>
+</body>
+</html>

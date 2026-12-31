@@ -16,10 +16,15 @@ Focused engineering portfolio by **Zhikang Xu** covering computer-vision optical
 
 ```text
 smart-manufacturing-portfolio/
-├── docs/                                # Static GitHub Pages site (pure HTML/CSS/SVG + verified figures)
-│   ├── index.html                       # Built deterministically by build_showcase.py
+├── docs/                                # 4-page static GitHub Pages showcase (1 hub + 3 dedicated case studies)
+│   ├── index.html                       # Focused landing hub with horizontal flagship cards
+│   ├── projects/
+│   │   ├── casting-vision-qa.html       # Case Study 01: Metal Casting AOI & DeepSeek Agent
+│   │   ├── raspberry-pi-edge-cps.html   # Case Study 02: Raspberry Pi 5 + Hailo-8L Multi-Bus CPS
+│   │   └── flexsim-factory-des.html     # Case Study 03: FlexSim 3D DES Factory Model
 │   └── assets/
 │       ├── style.css
+│       ├── lightbox.js                  # Zero-dependency click-to-zoom figure viewer
 │       ├── vision/                      # Polar AOI pipeline strip, 800-casting confusion/sensitivity & sample outputs
 │       ├── rpi/                         # Raspberry Pi 5 + Hailo-8L bench photos, 30.01 FPS NPU baseline, SPI NFC & Sense HAT v2
 │       └── flexsim/                     # 3D FlexSim DES layout snapshot & 7-station utilization/economic chart
@@ -29,7 +34,7 @@ smart-manufacturing-portfolio/
 ├── flexsim-digital-twin/
 │   ├── station_parameters_and_utilization.csv
 │   └── simulation_results_summary.json
-└── build_showcase.py                    # Reproducible static showcase builder
+└── build_showcase.py                    # Reproducible 4-page static site builder
 ```
 
 ## Reproducibility
