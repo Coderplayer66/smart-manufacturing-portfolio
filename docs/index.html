@@ -62,9 +62,9 @@
             <div class="kpi-meta">91.15% recall &amp; 86.88% accuracy on n=800 held-out 512&times;512 pump castings (CPU, Mar 2026)</div>
           </a>
           <a class="kpi-card" href="#project-rpi">
-            <div class="kpi-val">30.01 FPS Edge NPU</div>
+            <div class="kpi-val">30.01 FPS NPU Baseline</div>
             <div class="kpi-label">Raspberry Pi 5 + Hailo-8L CPS</div>
-            <div class="kpi-meta">Real-time NPU object detection, 1.5&deg;C hysteresis I2C thermal control, SPI PN532 NFC &amp; 42-view 3D SfM</div>
+            <div class="kpi-meta">Model Zoo PCIe/CSI-2 throughput benchmark, SPI PN532 NFC isolation &amp; 1.5&deg;C hysteresis I2C control</div>
           </a>
           <a class="kpi-card" href="#project-flexsim">
             <div class="kpi-val">+69,942 Net Profit</div>
@@ -111,20 +111,20 @@
           <article class="overview-card">
             <div>
               <div class="project-index-tag">Project 02 &middot; Edge AI &amp; Embedded IoT (PolyU)</div>
-              <h3>Raspberry Pi 5 + Hailo-8L Cyber-Physical Sensing &amp; Identification Prototype</h3>
-              <p>Integrated multi-bus edge node combining 30 FPS Hailo-8L NPU vision, SPI PN532 NFC tag tracking, Picamera2 QR/Barcode decoding, hysteresis thermal alerting, and 42-view 3D SfM.</p>
+              <h3>Raspberry Pi 5 + Hailo-8L Multi-Bus Sensing &amp; Edge NPU Prototype</h3>
+              <p>Modular hardware validation covering Hailo-8L Model Zoo PCIe/CSI-2 throughput (30.01 FPS), SPI-isolated PN532 NFC tag tracking, Picamera2 QR/Barcode decoding, and hysteresis thermal control backed by mocked offline tests.</p>
               <div class="tag-list">
                 <span class="tag">Raspberry Pi 5</span>
                 <span class="tag">Hailo-8L NPU</span>
                 <span class="tag">SPI / I2C / GPIO</span>
                 <span class="tag">Sense HAT v2</span>
-                <span class="tag">3D SfM</span>
+                <span class="tag">Pytest / Mock CI</span>
               </div>
             </div>
             <div class="card-links">
               <a href="#project-rpi">Read Case Study &darr;</a>
               <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/tree/main/raspberry-pi-cps/src" target="_blank" rel="noopener">Python Scripts &nearr;</a>
-              <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/raspberry-pi-cps/tests/test_cps_logic.py" target="_blank" rel="noopener">Unit Tests &nearr;</a>
+              <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/raspberry-pi-cps/tests/test_cps_logic.py" target="_blank" rel="noopener">Hardware-Agnostic Tests &nearr;</a>
             </div>
           </article>
 
@@ -339,9 +339,9 @@
               <span class="case-num">Case Study 02 &middot; Edge AI, Embedded Buses &amp; Multi-Sensor CPS</span>
               <span class="case-scope">PolyU Smart Manufacturing R&amp;D Prototype &middot; Hardware-Verified (2026)</span>
             </div>
-            <h2 id="title-rpi">Raspberry Pi 5 + Hailo-8L Edge Cyber-Physical Sensing &amp; Identification System</h2>
+            <h2 id="title-rpi">Raspberry Pi 5 + Hailo-8L Multi-Bus Sensing &amp; Edge NPU Prototype</h2>
             <div class="verdict-box">
-              <strong>30-Second Engineering Summary:</strong> Prototyped a multi-bus industrial edge node on <strong>Raspberry Pi 5 (ARM64 Linux, Python 3.12)</strong> integrating a <strong>PCIe Hailo-8L AI HAT+ NPU</strong> (sustaining <strong>30.01 FPS</strong> real-time object detection and <strong>20.00 FPS</strong> instance segmentation), an <strong>SPI-configured Waveshare PN532 13.56 MHz NFC reader</strong>, <strong>1280&times;960 Picamera2 QR/Barcode decoding</strong>, a <strong>4-state hysteresis thermal alarm</strong> on Sense HAT v2, and a <strong>42-view SIFT + RANSAC 3D reconstruction pipeline</strong>.
+              <strong>30-Second Engineering Summary:</strong> Validated multi-bus physical coexistence and edge-AI pipeline throughput on <strong>Raspberry Pi 5 (ARM64 Linux, Python 3.12)</strong> across modular Python subsystems: a <strong>PCIe Hailo-8L AI HAT+ NPU</strong> (benchmarking <strong>30.01 FPS</strong> detection and <strong>20.00 FPS</strong> instance segmentation using pre-compiled Hailo Model Zoo <code>.hef</code> models), an <strong>SPI-isolated Waveshare PN532 13.56 MHz NFC reader</strong>, <strong>1280&times;960 Picamera2 QR/Barcode decoding</strong>, and a <strong>4-tier hysteresis thermal controller</strong> on Sense HAT v2 verified via hardware-agnostic Pytest mocks.
             </div>
           </header>
 
@@ -349,39 +349,39 @@
             <div class="info-block">
               <h3>1. Engineering Objective &amp; Hardware Constraints</h3>
               <p>
-                Shop-floor cyber-physical workstations require local item identification, environmental safety monitoring, and real-time visual perception on a single low-power single-board computer without relying on cloud inference or suffering bus contention across stacked HAT peripherals.
+                Shop-floor cyber-physical nodes require local item identification, reliable environmental alerting, and low-latency visual perception on a single low-power single-board computer without suffering peripheral bus contention across stacked HAT modules.
               </p>
               <ul>
-                <li><strong>Compute &amp; AI Accelerator:</strong> Raspberry Pi 5 + Hailo-8L AI HAT+ connected over single-lane PCIe, offloading neural inference from the quad-core Cortex-A76 CPU.</li>
-                <li><strong>Multi-Bus Integration Challenge:</strong> Co-ordinating high-bandwidth MIPI CSI-2 camera streams alongside concurrent I2C environmental polling and 13.56 MHz NFC transponder reads on the 40-pin GPIO header.</li>
+                <li><strong>Baseline Edge NPU Pipeline Throughput:</strong> Evaluated Raspberry Pi 5 + Hailo-8L AI HAT+ over single-lane PCIe with pre-compiled Hailo Model Zoo models to measure real-time MIPI CSI-2 offloading capacity off the Cortex-A76 CPU.</li>
+                <li><strong>Multi-Bus Subsystem Validation &amp; Bus-Contention Isolation:</strong> Validated each sensing and identification peripheral as an independent Python subsystem on a shared 40-pin GPIO + PCIe + CSI-2 hardware stack, isolating physical bus conflicts between I2C environmental polling and 13.56 MHz NFC polling.</li>
               </ul>
             </div>
             <div class="info-block">
-              <h3>2. Key Hardware Debugging &amp; Control Decisions</h3>
+              <h3>2. Key Hardware Debugging, Control &amp; Testing Decisions</h3>
               <ul>
                 <li><strong>Resolving NFC I2C Dropouts via SPI Re-Jumpering:</strong> Initial PN532 tests over I2C exhibited intermittent read timeouts due to I2C clock-stretching sensitivity when sharing the bus. Re-configuring the Waveshare DIP switches to <strong>4-wire SPI (<code>CS=GPIO 4, Reset=GPIO 20</code>)</strong> isolated NFC traffic from I2C1 and delivered deterministic <code>0.5 s</code> UID polling.</li>
-                <li><strong>1.5&deg;C Hysteresis Anti-Chatter Controller:</strong> Sense HAT PCB heating causes raw temperature readings to hover near static thresholds. Implemented an asymmetric <code>1.5&deg;C</code> cooldown deadband (e.g., <code>30.0&deg;C</code> escalation to <code>CAUTION</code>, <code>&lt;28.5&deg;C</code> de-escalation to <code>NORMAL</code>) driving an 8&times;8 RGB LED bar-graph and CSV event logger.</li>
-                <li><strong>Classical 3D SfM Baseline:</strong> Built an OpenCV <code>SIFT + Lowe 0.75 KNN + RANSAC Essential Matrix</code> pipeline across 42 views to benchmark feature-based triangulation on texture-poor industrial surfaces.</li>
+                <li><strong>1.5&deg;C Hysteresis Anti-Chatter Controller:</strong> Sense HAT PCB self-heating causes raw readings to hover near static thresholds. Implemented an asymmetric <code>1.5&deg;C</code> cooldown deadband (<code>30.0&deg;C</code> escalation to <code>CAUTION</code>, <code>&lt;28.5&deg;C</code> de-escalation to <code>NORMAL</code>) driving an 8&times;8 RGB LED bar-graph and CSV event logger.</li>
+                <li><strong>Hardware-Agnostic Testing (Mocked Sensors + Pytest):</strong> Decoupled control and framebuffer logic from physical Sense HAT imports so automated <code>pytest</code> suites verify all four alarm tiers, zero-chatter stability under simulated deadband noise sweeps, and mocked <code>SenseHat.set_pixels()</code> calls on any host without physical GPIO hardware.</li>
               </ul>
             </div>
           </div>
 
           <div class="arch-box">
-            <div class="arch-title">3. Multi-Bus Hardware &amp; Software Architecture (Raspberry Pi 5 Host)</div>
+            <div class="arch-title">3. Multi-Bus Subsystem Topology &amp; Bus-Contention Isolation (Raspberry Pi 5 Host)</div>
             <div class="svg-wrap">
-              <svg viewBox="0 0 960 190" role="img" aria-label="Raspberry Pi 5 hardware bus topology connecting PCIe Hailo-8L NPU, MIPI CSI-2 Camera V2, SPI0 PN532 NFC HAT, and I2C1 Sense HAT v2">
+              <svg viewBox="0 0 960 190" role="img" aria-label="Raspberry Pi 5 multi-bus subsystem topology isolating PCIe Hailo-8L NPU, MIPI CSI-2 Camera V2, SPI0 PN532 NFC HAT, and I2C1 Sense HAT v2">
                 <!-- Center Host -->
                 <rect x="355" y="42" width="250" height="106" rx="10" fill="#0f172a" stroke="#0f172a"/>
                 <text x="480" y="74" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Raspberry Pi 5 (ARM64)</text>
                 <text x="480" y="95" text-anchor="middle" font-size="11" fill="#bae6fd">Python 3.12 &middot; RP1 I/O Controller</text>
-                <text x="480" y="114" text-anchor="middle" font-size="10.5" fill="#cbd5e1">CSV Telemetry &amp; Hysteresis State Machine</text>
-                <text x="480" y="132" text-anchor="middle" font-size="10.5" fill="#94a3b8">OpenCV SIFT/RANSAC &middot; Picamera2</text>
+                <text x="480" y="114" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Modular Subsystems &middot; Hysteresis FSM</text>
+                <text x="480" y="132" text-anchor="middle" font-size="10.5" fill="#94a3b8">Hardware-Agnostic Pytest / Mock CI</text>
 
                 <!-- Top Left: PCIe Hailo-8L -->
                 <rect x="16" y="16" width="246" height="68" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
                 <text x="139" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Hailo-8L AI HAT+ (Edge NPU)</text>
-                <text x="139" y="59" text-anchor="middle" font-size="10.5" fill="#0369a1">Detection: 30.01 FPS &middot; Seg: 20.00 FPS</text>
-                <text x="139" y="74" text-anchor="middle" font-size="10" fill="#475569">Device: HAILO8L Hardware Accelerator</text>
+                <text x="139" y="59" text-anchor="middle" font-size="10.5" fill="#0369a1">Model Zoo (.hef): 30.01 / 20.00 FPS</text>
+                <text x="139" y="74" text-anchor="middle" font-size="10" fill="#475569">PCIe Offload Throughput Baseline</text>
                 <line x1="262" y1="54" x2="355" y2="74" stroke="#0284c7" stroke-width="2"/>
                 <text x="308" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">PCIe Bus</text>
 
@@ -389,7 +389,7 @@
                 <rect x="16" y="106" width="246" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
                 <text x="139" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Camera Module V2 (IMX219)</text>
                 <text x="139" y="149" text-anchor="middle" font-size="10.5" fill="#475569">1280&times;960 QR / Code-128 (pyzbar)</text>
-                <text x="139" y="164" text-anchor="middle" font-size="10" fill="#64748b">42-View Multi-Angle 3D Capture</text>
+                <text x="139" y="164" text-anchor="middle" font-size="10" fill="#64748b">Live Video Feed for Hailo-8L NPU</text>
                 <line x1="262" y1="138" x2="355" y2="116" stroke="#475569" stroke-width="2"/>
                 <text x="308" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">MIPI CSI-2</text>
 
@@ -397,7 +397,7 @@
                 <rect x="698" y="16" width="246" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
                 <text x="821" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Waveshare PN532 NFC HAT</text>
                 <text x="821" y="59" text-anchor="middle" font-size="10.5" fill="#b45309">13.56 MHz ISO14443A UID Polling</text>
-                <text x="821" y="74" text-anchor="middle" font-size="10" fill="#475569">CS = GPIO 4 &middot; Reset = GPIO 20</text>
+                <text x="821" y="74" text-anchor="middle" font-size="10" fill="#475569">Isolated SPI: CS=GPIO 4 &middot; RST=GPIO 20</text>
                 <line x1="605" y1="74" x2="698" y2="54" stroke="#d97706" stroke-width="2"/>
                 <text x="651" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">4-Wire SPI0</text>
 
@@ -415,26 +415,26 @@
           <div class="gallery-2" aria-label="Raspberry Pi 5 Hardware Bench and Live Hailo-8L NPU Inference">
             <figure class="gallery-card">
               <img src="assets/rpi/rpi_hailo_bench.jpg" alt="Physical bench setup showing Raspberry Pi 5 with Hailo-8L AI HAT+, Sony IMX219 Camera V2, Sense HAT v2, and 13.56 MHz NFC tag" loading="lazy">
-              <figcaption><strong>What this tells you (Hardware Integration):</strong> Physical Raspberry Pi 5 bench mounting the <code>HAILO-8L</code> PCIe AI HAT+ and CSI-2 Camera Module V2 alongside the Sense HAT v2 8&times;8 LED matrix and 13.56 MHz RFID/NFC keyfob.</figcaption>
+              <figcaption><strong>What this tells you (Physical Bench Coexistence):</strong> Raspberry Pi 5 bench mounting the <code>HAILO-8L</code> PCIe AI HAT+ and CSI-2 Camera Module V2 alongside the Sense HAT v2 8&times;8 LED matrix and 13.56 MHz RFID/NFC transponder.</figcaption>
             </figure>
             <figure class="gallery-card">
-              <img src="assets/rpi/rpi_hailo_detection_30fps.jpg" alt="Live Raspberry Pi 5 camera feed running object detection at 30.01 FPS on Hailo-8L hardware accelerator" loading="lazy">
-              <figcaption><strong>What this tells you (Real-Time Edge NPU):</strong> Live CSI-2 stream (<code>1640&times;1232</code> raw sensor mode) executing multi-object bounding-box detection at <strong>30.01 FPS</strong> (frame <code>#822</code>) directly on <code>Hailo device: HAILO8L</code>.</figcaption>
+              <img src="assets/rpi/rpi_hailo_detection_30fps.jpg" alt="Live Raspberry Pi 5 camera feed running pre-compiled Hailo Model Zoo object detection at 30.01 FPS on Hailo-8L NPU" loading="lazy">
+              <figcaption><strong>What this tells you (Baseline NPU Pipeline Throughput):</strong> Live CSI-2 stream (<code>1640&times;1232</code> raw sensor mode) benchmarking pre-compiled Hailo Model Zoo (<code>.hef</code>) object detection at <strong>30.01 FPS</strong> (frame <code>#822</code>) on <code>Hailo device: HAILO8L</code>.</figcaption>
             </figure>
           </div>
 
-          <div class="gallery-3" aria-label="NFC SPI Hardware, UID Terminal Output, and 42-View 3D Point Cloud Reconstruction">
+          <div class="gallery-3" aria-label="NFC SPI Hardware, UID Terminal Output, and Sense HAT v2 LED Matrix Peripheral">
             <figure class="gallery-card">
               <img src="assets/rpi/rpi_pn532_hat.jpg" alt="Waveshare PN532 NFC HAT stacked on Raspberry Pi 5 configured for SPI communication via onboard DIP switches" loading="lazy">
-              <figcaption><strong>SPI Bus Reconfiguration:</strong> Waveshare PN532 NFC HAT DIP switches &amp; jumper block configured for reliable SPI polling (<code>CS=GPIO 4, RST=GPIO 20</code>).</figcaption>
+              <figcaption><strong>SPI Bus Contention Isolation:</strong> Waveshare PN532 NFC HAT DIP switches &amp; jumper block re-configured to 4-wire SPI (<code>CS=GPIO 4, RST=GPIO 20</code>) to eliminate I2C clock-stretching timeouts.</figcaption>
             </figure>
             <figure class="gallery-card">
               <img src="assets/rpi/rpi_nfc_uid_terminal.png" alt="Terminal output showing continuous 13.56 MHz NFC tag UID reads 0x2b 0x75 0x5a 0xe6 and 0x3e 0x98 0xaf 0x3" loading="lazy">
-              <figcaption><strong>Deterministic UID Acquisition:</strong> Continuous passive-target switching between multiple 13.56 MHz cards (<code>0x2b:75:5a:e6</code> &amp; <code>0x3e:98:af:03</code>) with zero bus lockups.</figcaption>
+              <figcaption><strong>Deterministic UID Acquisition:</strong> Continuous passive-target switching between multiple 13.56 MHz cards (<code>0x2b:75:5a:e6</code> &amp; <code>0x3e:98:af:03</code>) over SPI0 with zero bus lockups.</figcaption>
             </figure>
-            <figure class="gallery-card contain-img">
-              <img src="assets/rpi/rpi_3d_reconstruction.png" alt="Cleaned 3D point cloud and reconstructed triangular mesh from 42 camera views" loading="lazy">
-              <figcaption><strong>42-View SIFT + RANSAC 3D SfM:</strong> Cleaned point cloud and reconstructed mesh (<code>188</code> vertices, <code>372</code> triangular faces exported to <code>.ply</code>/<code>.obj</code>).</figcaption>
+            <figure class="gallery-card">
+              <img src="assets/rpi/rpi_sensehat_v2.jpg" alt="Raspberry Pi Sense HAT v2 PCB mounted on 40-pin header showing environmental sensors and 8x8 RGB LED matrix" loading="lazy">
+              <figcaption><strong>Sense HAT v2 I2C Peripheral:</strong> Onboard <code>HTS221</code>/<code>LPS25H</code>/9-DoF IMU sensors and <code>ATTINY88</code> 8&times;8 RGB LED matrix driven by the <code>1.5&deg;C</code> hysteresis thermal alert controller.</figcaption>
             </figure>
           </div>
 
@@ -443,17 +443,17 @@
               <thead>
                 <tr>
                   <th>Subsystem Module</th>
-                  <th>Hardware Interface</th>
-                  <th>Core Logic / Algorithm</th>
+                  <th>Hardware / Test Interface</th>
+                  <th>Core Logic / Benchmark Scope</th>
                   <th>Verified Metric / Output</th>
                   <th>Repository Script</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="highlight-row">
-                  <td>Edge AI Object &amp; Pose Perception</td>
+                  <td>Edge NPU Pipeline Throughput Baseline</td>
                   <td>PCIe + MIPI CSI-2 (<code>HAILO8L</code> + <code>IMX219</code>)</td>
-                  <td>Hailo-8L compiled neural detection, pose &amp; instance segmentation</td>
+                  <td>Pre-compiled Hailo Model Zoo (<code>.hef</code>) detection &amp; instance segmentation</td>
                   <td><strong>30.01 FPS</strong> detection &middot; <strong>20.00 FPS</strong> segmentation</td>
                   <td><code>rpi-hailo-pipeline</code></td>
                 </tr>
@@ -486,27 +486,31 @@
                   <td><code>sensehat_telemetry_logger.py</code></td>
                 </tr>
                 <tr>
-                  <td>Multi-View 3D Reconstruction</td>
-                  <td>Camera V2 + OpenCV SfM</td>
-                  <td>Pairwise <code>SIFT</code> + <code>0.75</code> KNN ratio + <code>RANSAC</code> Essential Matrix</td>
-                  <td>42 views &rarr; <code>188</code> vertices / <code>372</code> faces (<code>.ply</code>)</td>
-                  <td><code>multiview_sift_3d_reconstruct.py</code></td>
+                  <td>Hardware-Agnostic Control Test Suite</td>
+                  <td>Offline Host (<code>pytest</code> + <code>unittest.mock</code>)</td>
+                  <td>Mocked sensor stream verifying deadband boundaries, 0-chatter noise sweep &amp; LED matrix</td>
+                  <td>All offline checks pass with zero physical GPIO dependencies</td>
+                  <td><code>tests/test_cps_logic.py</code></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="limit-box">
-            <strong>Engineering Limitations &amp; Root-Cause Findings:</strong> (1) Sense HAT onboard temperature sensor reads <code>5&ndash;8&deg;C</code> above ambient due to conductive heat transfer from the Raspberry Pi 5 CPU across the 40-pin header; accurate ambient telemetry requires an external ribbon cable or CPU-temperature compensation model. (2) Pairwise 3D triangulation yielded a sparse 188-vertex mesh because smooth object surfaces produced specular glare and adjacent handheld views occasionally dropped below <code>70%</code> overlap under uncalibrated intrinsics (<code>fx=fy=1200</code>); checkerboard calibration plus global bundle adjustment (COLMAP/OpenMVG) is required for metrological accuracy.
+            <strong>Engineering Trade-offs &amp; Known Limitations:</strong>
+            <ul style="margin:0.45rem 0 0;padding-left:1.15rem;">
+              <li><strong>Thermal Coupling Bias (Sense HAT Self-Heating):</strong> Because the Sense HAT stacks directly above the Raspberry Pi 5 SoC and Hailo-8L NPU, raw temperature readings are elevated by PCB self-heating. The <code>1.5&deg;C</code> hysteresis state machine (<code>30.0&deg;C</code> alarm / <code>28.5&deg;C</code> clear) validates anti-chatter control logic rather than calibrated ambient metrology; production deployment requires physical thermal isolation via a ribbon cable or a CPU-temperature compensation model.</li>
+              <li><strong>NPU Benchmark Scope &amp; Middleware Roadmap:</strong> The <code>30.01 FPS</code> detection and <code>20.00 FPS</code> instance segmentation figures represent hardware pipeline throughput baselines using pre-compiled Hailo Model Zoo (<code>.hef</code>) models over live MIPI CSI-2 streams. Deploying custom industrial defect models requires an additional ONNX &rarr; INT8 quantization and Hailo Dataflow Compiler (DFC) workflow with accuracy-drop validation, and production-scale multi-subsystem orchestration would migrate these modular Python scripts onto <strong>ROS 2</strong> for asynchronous node decoupling.</li>
+            </ul>
           </div>
 
           <footer class="case-footer">
             <div class="repro-inline">
-              <strong>Verify Logic Offline:</strong> <code>python3 raspberry-pi-cps/tests/test_cps_logic.py</code> (5 unit tests, 0 hardware dependencies)
+              <strong>Hardware-Agnostic Verification:</strong> <code>python3 -m unittest -v raspberry-pi-cps/tests/test_cps_logic.py</code> (pytest-compatible, 0 external/GPIO deps)
             </div>
             <div class="card-links" style="border:none;padding:0;">
               <a class="btn btn-primary" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/tree/main/raspberry-pi-cps/src" target="_blank" rel="noopener">Browse Python Hardware Scripts &nearr;</a>
-              <a class="btn" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/raspberry-pi-cps/tests/test_cps_logic.py" target="_blank" rel="noopener">View Unit Tests &nearr;</a>
+              <a class="btn" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/raspberry-pi-cps/tests/test_cps_logic.py" target="_blank" rel="noopener">View Hardware-Agnostic Tests &nearr;</a>
             </div>
           </footer>
         </article>
@@ -656,7 +660,7 @@
           </div>
 
           <div class="limit-box">
-            <strong>Engineering Limitations &amp; Next Iteration:</strong> Reported utilization and <code>+69,942</code> net profit reflect a single deterministic-horizon shift run (<code>50,400 s</code>, empty-and-idle start at <code>08:00</code>) with uniform Level 3 machine selection. Before capital sign-off on a physical line, two extensions are warranted: (1) run <code>N &ge; 30</code> independent random-number seeds with a warm-up period to establish 95% confidence intervals on throughput, and (2) test asymmetric tier allocation (downgrading under-utilized <code>Welding</code> at <code>29.45%</code> and <code>Sewing</code> at <code>38.00%</code> to Level 2 while keeping bottleneck <code>Painting</code> and <code>Final Assembly</code> at Level 3) to quantify marginal ROI.
+            <strong>Simulation Scope &amp; Future Extensions:</strong> Results reflect a 14-hour shift horizon (<code>50,400 s</code>) under uniform Level 3 machine configurations. As a next extension, running multi-seed replications and testing mixed equipment tiers (for example, stepping down under-utilized <code>Welding</code> from Level 3 to Level 2 while keeping bottleneck <code>Painting</code> and <code>Final Assembly</code> at Level 3) can further evaluate throughput variance and capital efficiency.
           </div>
 
           <footer class="case-footer">
