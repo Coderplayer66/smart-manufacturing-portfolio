@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "dataset": "casting_512x512 (V1 baseline n=800 vs V2 clean_v2 eval n=374)",
+    "split_note": "V1 evaluated on n=800 (269 good + 531 defect). After removing 53 exact D4 pHash dist<=0 duplicates (51 good, 2 defect), clean_v2 held 747 images (218 good + 529 defect). anomalib Folder default val_split_ratio=0.5 produced n_test=374 (109 good + 265 defect) for V2 evaluations.",
+    "efficientad_note": "V2_EfficientAd_256x256 was evaluated from saved v1/weights/lightning/model.ckpt; peak_vram_gb=0.0 indicates VRAM was not captured during checkpoint-only evaluation."
+  },
+  "results": [
+    {
+      "model": "V1_OpenCV_Polar_C2_Baseline",
+      "n_test": 800,
+      "accuracy_pct": 86.88,
+      "precision_pct": 89.3,
+      "recall_pct": 91.15,
+      "f1_pct": 90.21,
+      "fnr_pct": 8.85,
+      "fpr_pct": 21.56,
+      "image_auroc": null,
+      "tp": 484,
+      "tn": 211,
+      "fp": 58,
+      "fn": 47,
+      "latency_ms_per_img": 10.24,
+      "peak_vram_gb": 0.0,
+      "eval_notes": "Full V1 held-out split (269 good + 531 defect); CPU single-core"
+    },
+    {
+      "model": "V2_Patchcore_256x256",
+      "n_test": 374,
+      "accuracy_pct": 95.99,
+      "precision_pct": 96.64,
+      "recall_pct": 97.74,
+      "f1_pct": 97.19,
+      "fnr_pct": 2.26,
+      "fpr_pct": 8.26,
+      "image_auroc": 0.9901,
+      "tp": 259,
+      "tn": 100,
+      "fp": 9,
+      "fn": 6,
+      "latency_ms_per_img": 39.55,
+      "peak_vram_gb": 3.25,
+      "eval_notes": "Clean v2 test split (109 good + 265 defect; Folder default val_split_ratio=0.5 of 747)"
+    },
+    {
+      "model": "V2_Patchcore_512x512",
+      "n_test": 374,
+      "accuracy_pct": 96.79,
+      "precision_pct": 96.0,
+      "recall_pct": 99.62,
+      "f1_pct": 97.78,
+      "fnr_pct": 0.38,
+      "fpr_pct": 10.09,
+      "image_auroc": 0.9953,
+      "tp": 264,
+      "tn": 98,
+      "fp": 11,
+      "fn": 1,
+      "latency_ms_per_img": 450.16,
+      "peak_vram_gb": 12.94,
+      "eval_notes": "Clean v2 test split (109 good + 265 defect; Folder default val_split_ratio=0.5 of 747)"
+    },
+    {
+      "model": "V2_EfficientAd_256x256",
+      "n_test": 374,
+      "accuracy_pct": 90.64,
+      "precision_pct": 92.59,
+      "recall_pct": 94.34,
+      "f1_pct": 93.46,
+      "fnr_pct": 5.66,
+      "fpr_pct": 18.35,
+      "image_auroc": 0.9619,
+      "tp": 250,
+      "tn": 89,
+      "fp": 20,
+      "fn": 15,
+      "latency_ms_per_img": 246.67,
+      "peak_vram_gb": 0.0,
+      "eval_notes": "Evaluated from saved v1/weights/lightning/model.ckpt; VRAM not captured during checkpoint-only eval"
+    }
+  ]
+}

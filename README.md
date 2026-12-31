@@ -8,7 +8,7 @@ Focused engineering portfolio by **Zhikang Xu** covering computer-vision optical
 
 | # | Project | Stack | Key Verified Outcome | Source / Live Link |
 |---|---|---|---|---|
-| **01** | **Machine Vision QA & AI Agent Analysis System for Metal Castings** | Python, OpenCV, DeepSeek API, Streamlit, Pytest | **86.88% Acc / 91.15% Recall / 90.21% F1** on `n = 800` held-out `512x512` pump castings at **10.2 ms/img** (CPU) | [Live Demo](https://coderplayer66.github.io/industrial-vision-qc/) · [Repo](https://github.com/Coderplayer66/industrial-vision-qc) |
+| **01** | **Metal Surface AOI & De-Hallucinated QA Agent (V1 OpenCV → V2 Anomalib)** | OpenCV (V1), Anomalib v2 (`Patchcore` / `EfficientAd`), DeepSeek Guardrail, Pytest | V1 baseline **90.21% F1 / 8.85% FNR** (`10.2 ms` CPU) → V2 `Patchcore` **97.78% F1 / 0.38% FNR** + **0.971–0.991 Pixel AUROC** across 3 isolated MPDD metal shapes | [V2 Repo](https://github.com/Coderplayer66/industrial-vision-qc-v2) · [V1 Repo](https://github.com/Coderplayer66/industrial-vision-qc) |
 | **02** | **Raspberry Pi 5 + Hailo-8L Multi-Bus Sensing & Edge NPU Prototype** | Raspberry Pi 5, Hailo-8L NPU, SPI PN532 NFC, Sense HAT v2 (I2C), Picamera2, Pytest | **30.01 FPS** Model Zoo PCIe/CSI-2 NPU baseline, SPI-isolated PN532 NFC polling, `1.5°C` hysteresis thermal control & hardware-agnostic mocked unit tests | [`raspberry-pi-cps/`](./raspberry-pi-cps/) |
 | **03** | **Folding Frame & Fabric Production Line 3D DES Model (FlexSim)** | FlexSim 3D DES, Dual-ASRS Logistics, Stochastic Queueing, Bottleneck & Cost Analysis | **+69,942 sim. operating surplus** (`61.68%` model margin, direct cost basis) & **0% source blocking** across 7 stations (`50,400 s` / 14-hr dual-shift) | [`flexsim-digital-twin/`](./flexsim-digital-twin/) |
 

@@ -1,0 +1,62 @@
+{
+  "dataset": "casting_512x512",
+  "train_good": 250,
+  "candidate_test": {
+    "good": 269,
+    "defect": 531
+  },
+  "exact_sha256_leaks": {
+    "good": 0,
+    "defect": 0
+  },
+  "d4_phash_sensitivity": {
+    "dist_le_0": {
+      "good_leaked": 51,
+      "good_leaked_pct": 18.96,
+      "good_remaining": 218,
+      "defect_leaked": 2,
+      "defect_leaked_pct": 0.38,
+      "defect_remaining": 529,
+      "total_remaining": 747
+    },
+    "dist_le_2": {
+      "good_leaked": 177,
+      "good_leaked_pct": 65.8,
+      "good_remaining": 92,
+      "defect_leaked": 5,
+      "defect_leaked_pct": 0.94,
+      "defect_remaining": 526,
+      "total_remaining": 618
+    },
+    "dist_le_4": {
+      "good_leaked": 235,
+      "good_leaked_pct": 87.36,
+      "good_remaining": 34,
+      "defect_leaked": 48,
+      "defect_leaked_pct": 9.04,
+      "defect_remaining": 483,
+      "total_remaining": 517
+    },
+    "dist_le_6": {
+      "good_leaked": 257,
+      "good_leaked_pct": 95.54,
+      "good_remaining": 12,
+      "defect_leaked": 157,
+      "defect_leaked_pct": 29.57,
+      "defect_remaining": 374,
+      "total_remaining": 386
+    }
+  },
+  "selected_clean_v2_policy": {
+    "mode": "sha256_or_phash0",
+    "leak_threshold": 0
+  },
+  "note": "Circular casting silhouette similarity causes severe false-positive collisions at high global DCT pHash thresholds (e.g., dist <= 6). Clean v2 removes exact duplicates while documenting full sensitivity across dist = 0, 2, 4, 6.",
+  "clean_v2_counts": {
+    "train_good": 250,
+    "test_good": 218,
+    "test_defect": 529,
+    "quarantined_good": 51,
+    "quarantined_defect": 2
+  }
+}

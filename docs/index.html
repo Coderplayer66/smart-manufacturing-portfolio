@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zhikang Xu | Machine Vision, Edge AI Hardware &amp; Factory Simulation</title>
-  <meta name="description" content="Focused engineering portfolio of Zhikang Xu featuring metal casting OpenCV/DeepSeek QA (90.21% F1, 10.2 ms), Raspberry Pi 5 + Hailo-8L multi-bus edge sensing (30.01 FPS baseline), and FlexSim 3D discrete-event factory simulation.">
+  <meta name="description" content="Focused engineering portfolio of Zhikang Xu featuring iterative industrial AOI (V1 OpenCV Polar to V2 Anomalib PatchCore 97.78% F1 / 0.38% FNR + MPDD cross-shape proof), Raspberry Pi 5 + Hailo-8L multi-bus edge sensing, and FlexSim 3D DES factory modeling.">
   <meta property="og:title" content="Zhikang Xu | Machine Vision, Edge AI Hardware &amp; Factory Simulation">
   <meta property="og:description" content="Three verifiable engineering case studies across computer-vision inspection, embedded edge-AI hardware, and 3D discrete-event production simulation.">
   <meta property="og:type" content="website">
@@ -54,48 +54,48 @@
         <div class="flagship-stack">
           <!-- Card 01 -->
           <article class="flagship-card">
-            <a class="flagship-media" href="projects/casting-vision-qa.html" aria-label="Open Case Study 01: Metal Casting Machine Vision QA">
+            <a class="flagship-media" href="projects/casting-vision-qa.html" aria-label="Open Case Study 01: Iterative Metal Surface AOI (V1 to V2)">
               <img src="assets/covers/cover_01_casting_vision.png" alt="Side-by-side optical inspection comparison showing PASS clean pump impeller and FAIL pinhole defect localization">
             </a>
             <div class="flagship-body">
               <div>
                 <div class="flagship-meta">
-                  <span class="flagship-index">01 &middot; Machine Vision &amp; LLM Agent</span>
-                  <span class="flagship-scope">n = 800 Held-Out Benchmark</span>
+                  <span class="flagship-index">01 &middot; Iterative Machine Vision (V1 &rarr; V2)</span>
+                  <span class="flagship-scope">Casting AOI + 3 MPDD Shapes</span>
                 </div>
-                <h3><a href="projects/casting-vision-qa.html">Metal Casting Optical Inspection &amp; DeepSeek QA Agent</a></h3>
+                <h3><a href="projects/casting-vision-qa.html">Metal Surface AOI &amp; De-Hallucinated QA Agent (OpenCV &rarr; Anomalib v2)</a></h3>
                 <p class="flagship-summary">
-                  Dual-center polar unwrap strips concentric lathe grooves on machined pump impellers to localize blowholes and pinholes on CPU, feeding structured defect geometry to a DeepSeek foundry diagnosis agent.
+                  Preserved V1 polar-unwrap CPU baseline (90.21% F1, 10.2 ms), audited dataset leakage, and built an isolated shape-agnostic V2 PatchCore/EfficientAD pipeline cutting miss rate to 0.38% and generalizing across 3 MPDD metal shapes.
                 </p>
               </div>
 
               <div class="metric-strip" aria-label="Key Vision Metrics">
                 <div>
-                  <div class="metric-item-val">90.21%</div>
-                  <div class="metric-item-lbl">Held-Out F1</div>
+                  <div class="metric-item-val">97.78%</div>
+                  <div class="metric-item-lbl">V2 PatchCore F1</div>
                 </div>
                 <div>
-                  <div class="metric-item-val">91.15%</div>
-                  <div class="metric-item-lbl">Defect Recall</div>
+                  <div class="metric-item-val">0.38% FNR</div>
+                  <div class="metric-item-lbl">vs. 8.85% in V1</div>
                 </div>
                 <div>
-                  <div class="metric-item-val">10.2 ms</div>
-                  <div class="metric-item-lbl">Single-CPU Latency</div>
+                  <div class="metric-item-val">0.991</div>
+                  <div class="metric-item-lbl">MPDD Pixel AUROC</div>
                 </div>
               </div>
 
               <div>
                 <div class="tag-row">
-                  <span class="tag">Python</span>
-                  <span class="tag">OpenCV</span>
-                  <span class="tag">DeepSeek API</span>
-                  <span class="tag">Streamlit</span>
-                  <span class="tag">Pytest</span>
+                  <span class="tag">OpenCV (V1)</span>
+                  <span class="tag">Anomalib v2</span>
+                  <span class="tag">PatchCore</span>
+                  <span class="tag">MPDD Cross-Shape</span>
+                  <span class="tag">DeepSeek Guardrail</span>
                 </div>
                 <div class="flagship-cta" style="margin-top:0.7rem;">
-                  <a class="btn btn-primary" href="projects/casting-vision-qa.html">Read Case Study &rarr;</a>
-                  <a class="btn btn-ghost" href="https://coderplayer66.github.io/industrial-vision-qc/" target="_blank" rel="noopener">Live Demo &nearr;</a>
-                  <a class="btn btn-ghost" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">Code &nearr;</a>
+                  <a class="btn btn-primary" href="projects/casting-vision-qa.html">Read V1 &rarr; V2 Study &rarr;</a>
+                  <a class="btn btn-ghost" href="https://github.com/Coderplayer66/industrial-vision-qc-v2" target="_blank" rel="noopener">V2 Code &nearr;</a>
+                  <a class="btn btn-ghost" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">V1 Baseline &nearr;</a>
                 </div>
               </div>
             </div>
