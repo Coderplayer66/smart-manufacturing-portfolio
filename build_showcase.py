@@ -70,6 +70,34 @@ def build_vision_table(rows: list[dict[str, str]]) -> str:
     return "\n".join(body)
 
 
+def build_v1_vs_v2_compact_table(bench: dict) -> str:
+    """Compact 6-column summary table that fits cleanly inside 920px with zero horizontal clipping."""
+    display_names = {
+        "V1_OpenCV_Polar_C2_Baseline": "V1 · OpenCV Polar (Baseline)",
+        "V2_Patchcore_256x256": "V2 · PatchCore 256×256",
+        "V2_Patchcore_512x512": "V2 · PatchCore 512×512",
+        "V2_EfficientAd_256x256": "V2 · EfficientAD 256×256",
+    }
+    body = []
+    for r in bench["results"]:
+        model_id = r["model"]
+        is_hl = model_id in ("V2_Patchcore_256x256", "V2_Patchcore_512x512")
+        cls = ' class="highlight-row"' if is_hl else ""
+        hw = "CPU" if "V1" in model_id else "GPU"
+        vram = f"{r['peak_vram_gb']:.1f} GB" if r["peak_vram_gb"] > 0 else ("0 GB" if "V1" in model_id else "ckpt*")
+        body.append(
+            f"<tr{cls}>"
+            f"<td>{html.escape(display_names.get(model_id, model_id))}</td>"
+            f"<td class=\"num-right\">{int(r['n_test'])}</td>"
+            f"<td class=\"num-right\">{float(r['f1_pct']):.2f}%</td>"
+            f"<td class=\"num-right\">{float(r['fnr_pct']):.2f}%</td>"
+            f"<td class=\"num-right\">{float(r['fpr_pct']):.2f}%</td>"
+            f"<td class=\"num-right\">{float(r['latency_ms_per_img']):.1f} ms ({hw}) · {vram}</td>"
+            "</tr>"
+        )
+    return "\n".join(body)
+
+
 def build_v1_vs_v2_table(bench: dict) -> str:
     display_names = {
         "V1_OpenCV_Polar_C2_Baseline": "V1: OpenCV Polar C2 (Preserved Baseline)",
@@ -426,61 +454,71 @@ def render_index(fin: dict) -> str:
 """
 
 
-def render_vision_page(vision_tbody: str, v1_v2_tbody: str, mpdd_tbody: str) -> str:
+def render_vision_page(vision_tbody: str, v1_v2_compact_tbody: str, v1_v2_full_tbody: str, mpdd_tbody: str) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Case Study 01: Metal Surface AOI &amp; V1 &rarr; V2 Iteration | Zhikang Xu</title>
-  <meta name="description" content="Iterative industrial AOI upgrade from V1 OpenCV polar unwrap (90.21% F1, 10.2 ms CPU) to V2 shape-agnostic Anomalib v2 PatchCore/EfficientAD (97.78% F1, 0.38% FNR, MPDD cross-shape proof &amp; de-hallucinated DeepSeek QA).">
+  <title>Case Study 01: Metal Surface AOI (V1 &rarr; V2 Evolution) | Zhikang Xu</title>
+  <meta name="description" content="Engineering evolution from V1 OpenCV Polar AOI (90.21% F1, 8.85% FNR) to V2 shape-agnostic Anomalib PatchCore (97.78% F1, 0.38% FNR, MPDD cross-shape proof &amp; de-hallucinated QA).">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 {render_subpage_header("casting-vision-qa")}
 
   <main>
+    <!-- HERO: Immediate Before -> After Clarity -->
     <section class="article-hero">
       <div class="article-container">
         <div class="article-kicker">
-          <span class="eyebrow" style="margin:0;">Case Study 01 &middot; Iterative Automated Optical Inspection (V1 &rarr; V2)</span>
-          <span class="flagship-scope">Preserved V1 Control + Isolated V2 Repo &middot; 2026</span>
+          <span class="eyebrow" style="margin:0;">Case Study 01 &middot; Iterative Industrial AOI</span>
+          <span class="flagship-scope">V1 Control Preserved &middot; Isolated V2 Upgrade</span>
         </div>
-        <h1>Metal Surface AOI &amp; De-Hallucinated QA Agent (V1 Polar OpenCV &rarr; V2 Anomalib)</h1>
-        <div class="verdict-callout">
-          <strong>30-Second Evolution Verdict:</strong> Built an explainable <strong>V1 rule-based polar-unwrap OpenCV baseline</strong> (<code>90.21% F1</code>, <code>8.85% FNR</code>, <code>21.56% FPR</code>, <code>10.24 ms CPU</code> on 800 pump castings), diagnosed its four structural ceilings, and engineered an isolated <strong>V2 shape-agnostic <code>anomalib</code> v2 pipeline</strong> (<code>Patchcore</code> &amp; <code>EfficientAd</code> on raw Cartesian images). V2 lifted F1 to <strong>97.19%&ndash;97.78%</strong>, slashed miss rate from <strong>8.85% down to 0.38%</strong> (1 missed defect out of 265), generalized unchanged across 3 non-circular <strong>MPDD</strong> metal parts (<strong>0.9714&ndash;0.9912 Pixel AUROC</strong>), and closed LLM metrology hallucination with an automated <code>calibrated: false</code> guardrail.
-        </div>
+        <h1>From Circular Polar Rules (V1) to Shape-Agnostic Anomaly Detection (V2)</h1>
+        <p style="margin:0 0 1.45rem;font-size:1.01rem;color:var(--ink-secondary);max-width:780px;line-height:1.6;">
+          I started with a fast <code>10.2 ms</code> CPU polar-unwrap baseline for pump castings, diagnosed its four structural limits, and engineered an isolated <code>anomalib</code> v2 pipeline that slashed miss rate by <strong>95%</strong>, generalized to arbitrary metal shapes, and eliminated LLM metrology hallucination.
+        </p>
 
-        <div class="article-metrics">
-          <div class="article-metric-box">
-            <div class="article-metric-val">97.78% F1</div>
-            <div class="article-metric-lbl">V2 PatchCore 512 (vs. 90.21% V1)</div>
+        <div class="delta-strip" aria-label="Key V1 to V2 Improvements">
+          <div class="delta-card accent">
+            <div class="delta-nums">
+              <span class="delta-from">8.85%</span>
+              <span class="delta-arrow">&rarr;</span>
+              <span class="delta-to">0.38%</span>
+            </div>
+            <div class="delta-lbl">Defect Miss Rate (FNR)</div>
+            <div class="delta-sub">PatchCore 512: 1 missed defect / 265</div>
           </div>
-          <div class="article-metric-box">
-            <div class="article-metric-val">0.38% FNR</div>
-            <div class="article-metric-lbl">Miss Rate Cut 8.85% &rarr; 0.38%</div>
+          <div class="delta-card">
+            <div class="delta-nums">
+              <span class="delta-from">90.2%</span>
+              <span class="delta-arrow">&rarr;</span>
+              <span class="delta-to">97.8%</span>
+            </div>
+            <div class="delta-lbl">Casting F1 Score</div>
+            <div class="delta-sub">Overkill cut 21.6% &rarr; 8.3% (PatchCore 256)</div>
           </div>
-          <div class="article-metric-box">
-            <div class="article-metric-val">0.971&ndash;0.991</div>
-            <div class="article-metric-lbl">MPDD Cross-Shape Pixel AUROC</div>
-          </div>
-          <div class="article-metric-box">
-            <div class="article-metric-val">10.24 ms</div>
-            <div class="article-metric-lbl">Preserved V1 Single-CPU Control</div>
+          <div class="delta-card">
+            <div class="delta-nums">
+              <span class="delta-from">1 Shape</span>
+              <span class="delta-arrow">&rarr;</span>
+              <span class="delta-to">4+ Shapes</span>
+            </div>
+            <div class="delta-lbl">Zero Geometry Code</div>
+            <div class="delta-sub">0.971&ndash;0.991 Pixel AUROC on 3 MPDD parts</div>
           </div>
         </div>
 
         <div class="toc-bar">
           <div class="toc-links">
-            <a href="#v1-baseline">1. V1 Baseline</a>
-            <a href="#iteration-thinking">2. V1 &rarr; V2 Thinking</a>
-            <a href="#v1-v2-results">3. V1 vs. V2 Results</a>
-            <a href="#mpdd-cross-shape">4. MPDD Cross-Shape</a>
-            <a href="#agent">5. De-Hallucinated QA</a>
-            <a href="#tradeoffs">6. Limitations</a>
+            <a href="#diagnosis">01 Diagnosis</a>
+            <a href="#pivots">02 V1 &rarr; V2 Logic</a>
+            <a href="#proof">03 Proof &amp; Discovery</a>
+            <a href="#guardrail">04 Guardrail &amp; V3</a>
           </div>
           <div class="flagship-cta">
-            <a class="btn btn-primary" href="https://github.com/Coderplayer66/industrial-vision-qc-v2" target="_blank" rel="noopener">V2 Repository &nearr;</a>
+            <a class="btn btn-primary" href="https://github.com/Coderplayer66/industrial-vision-qc-v2" target="_blank" rel="noopener">V2 Code &nearr;</a>
             <a class="btn" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">V1 Baseline &nearr;</a>
             <a class="btn" href="https://coderplayer66.github.io/industrial-vision-qc/" target="_blank" rel="noopener">V1 Live Demo &nearr;</a>
           </div>
@@ -489,322 +527,336 @@ def render_vision_page(vision_tbody: str, v1_v2_tbody: str, mpdd_tbody: str) -> 
     </section>
 
     <div class="article-body">
-    <!-- SECTION 1: V1 PRESERVED BASELINE -->
-    <section id="v1-baseline" class="article-section">
+    <!-- ACT 01: DIAGNOSIS (WHY V1 NEEDED AN UPGRADE) -->
+    <section id="diagnosis" class="article-section">
       <div class="article-container">
-        <div class="section-label">Stage 01 &middot; Preserved Control Group &amp; Bottleneck Diagnosis</div>
-        <h2>V1 OpenCV Polar Baseline: Fast &amp; Explainable, Yet Bounded by Four Ceilings</h2>
+        <div class="section-label">01 &middot; Problem Diagnosis</div>
+        <h2>Why the V1 Polar Baseline Hit a Wall</h2>
 
-        <div class="two-col" style="margin-bottom:1.5rem;">
-          <div class="prose">
-            <h3>What V1 Solved Well (Preserved Untouched)</h3>
-            <p>
-              Machined grey-iron pump impellers carry strong concentric lathe grooves that trigger false contours under standard Cartesian Canny/Otsu filters. V1 exploited rotational symmetry via dual-center Hough localization and <code>(&theta;, r)</code> polar unwrapping so 1D angular median subtraction erased 360&deg; lathe rings in <strong>10.24 ms/img on a single CPU core</strong> with zero neural weights.
-            </p>
-            <ul>
-              <li><strong>Zero-Leakage V1 Split:</strong> Tuned on first 250 images/class; evaluated on <strong>800 held-out <code>512&times;512</code> castings</strong> (<code>269 ok</code>, <code>531 defect</code>), reaching <code>86.88% Acc</code> / <code>91.15% Recall</code> / <code>90.21% F1</code>.</li>
-              <li><strong>Ablation Evidence:</strong> Removing the outer-rim notch gate (<code>A1</code>) pushed specificity to <code>95.54%</code> but dropped recall by <code>13.37 pp</code> (<code>91.15% &rarr; 77.78%</code>).</li>
-            </ul>
-          </div>
-          <div class="prose">
-            <h3>Four Structural Ceilings Motivating V2</h3>
-            <ul>
-              <li><strong>Precision/Recall Ceiling:</strong> Asymmetric outer-chamfer glare triggered <strong>21.56% overkill</strong> (<code>58/269</code> OK castings), while narrow hairline cracks (<code>&lt;2 px</code>) caused <strong>8.85% miss rate</strong> (<code>47/531</code> defects).</li>
-              <li><strong>Hard Circular Geometry Lock-In:</strong> <code>warpPolar</code> fails completely on non-axisymmetric stamped brackets, flat metal plates, or tube bundles.</li>
-              <li><strong>Dataset Leakage Hazard:</strong> Kaggle&apos;s pre-augmented <code>300&times;300</code> casting split uses rotated/flipped copies; training neural models without a leakage audit invalidates accuracy numbers.</li>
-              <li><strong>LLM Metrology Hallucination:</strong> Passing uncalibrated pixel descriptors to DeepSeek caused fabricated physical dimensions (e.g., <code>0.8 mm</code>) and unmeasured sand moisture percentages.</li>
+        <div class="split-visual">
+          <figure class="figure-stage" style="margin:0;">
+            <div class="figure-frame">
+              <img src="../assets/vision/fig1_real_casting_aoi_pipeline.png" alt="V1 four-stage OpenCV polar unwrap strip on pump casting cast_def_0_4026.jpeg" data-zoomable data-caption="V1 Baseline (Preserved Control): Polar unwrapping strips concentric lathe grooves in 10.2 ms CPU (90.21% F1 on 800 held-out castings).">
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="fig-caption">
+              <strong>Preserved V1 Control:</strong> Polar rotational-median filtering strips concentric lathe marks in <code>10.2 ms</code> CPU (<code>90.21% F1</code>, <code>n = 800</code>), but cannot scale past four limits.
+            </figcaption>
+          </figure>
+
+          <div>
+            <ul class="limit-list">
+              <li><strong>1. Accuracy ceiling:</strong> Asymmetric chamfer glare drove <strong>21.56% overkill</strong> (<code>58/269</code> OK parts), while narrow cracks (<code>&lt;2 px</code>) caused <strong>8.85% miss rate</strong>.</li>
+              <li><strong>2. Circular geometry lock-in:</strong> <code>warpPolar</code> only works on axisymmetric parts&mdash;it breaks completely on stamped brackets, flat plates, or tube bundles.</li>
+              <li><strong>3. Hidden dataset leakage:</strong> Kaggle&apos;s pre-augmented <code>300&times;300</code> split mixes rotated/flipped copies across train and test; blind neural training inflates scores.</li>
+              <li><strong>4. LLM metrology hallucination:</strong> Uncalibrated pixel descriptors prompted DeepSeek V1 to fabricate millimeter tolerances (<code>0.8 mm</code>) and foundry telemetry.</li>
             </ul>
           </div>
         </div>
 
-        <figure class="figure-stage">
-          <div class="figure-frame">
-            <img src="../assets/vision/fig1_real_casting_aoi_pipeline.png" alt="V1 four-stage OpenCV polar unwrap inspection strip on defective pump casting cast_def_0_4026.jpeg" data-zoomable data-caption="V1 Baseline Pipeline (cast_def_0_4026.jpeg): Raw casting -> Dual-center polar unwrap -> 1D angular median lathe removal -> 4 localized defects at 10.24 ms CPU.">
-            <span class="zoom-hint">Click to enlarge</span>
-          </div>
-          <figcaption class="fig-caption">
-            <strong>V1 Control Group Baseline:</strong> Unwrapping <code>cast_def_0_4026.jpeg</code> into polar space strips concentric machining marks cleanly at <code>10.24 ms</code> CPU, serving as our preserved comparison anchor for V2.
-          </figcaption>
-        </figure>
-
-        <figure class="figure-stage">
-          <div class="figure-frame">
-            <img src="../assets/vision/fig2_casting_sensitivity_and_confusion.png" alt="V1 800-image held-out confusion matrix and 5-configuration operating threshold sensitivity and rim ablation chart" loading="lazy" data-zoomable data-caption="V1 Quantitative Diagnosis (n=800): Confusion matrix under C2 balanced defaults plus 5-profile sensitivity sweep and rim-gate ablation.">
-            <span class="zoom-hint">Click to enlarge</span>
-          </div>
-          <figcaption class="fig-caption">
-            <strong>Why Threshold Tuning Alone Wasn&apos;t Enough:</strong> Across 5 V1 operating profiles (<code>C1&ndash;C4</code> &amp; <code>A1</code>), suppressing chamfer glare sharply degrades defect recall, proving that overcoming V1&apos;s ceiling required switching from hand-tuned radial rules to unsupervised patch representation learning.
-          </figcaption>
-        </figure>
-
-        <details style="margin-bottom:0.4rem;">
-          <summary style="cursor:pointer;font-size:0.86rem;font-weight:700;color:var(--accent);padding:0.35rem 0;">Expand V1 5-Configuration Threshold Sensitivity &amp; Rim Ablation Table (n = 800)</summary>
-          <div class="table-wrap" style="margin-top:0.65rem;margin-bottom:0;">
-            <table aria-label="V1 800-Image Held-Out Threshold Sensitivity and Ablation Table">
-              <thead>
-                <tr>
-                  <th>V1 Operating Profile (n = 800 Held-Out)</th>
-                  <th class="num-right">TP</th>
-                  <th class="num-right">FP</th>
-                  <th class="num-right">TN</th>
-                  <th class="num-right">FN</th>
-                  <th class="num-right">Accuracy</th>
-                  <th class="num-right">Precision</th>
-                  <th class="num-right">Recall</th>
-                  <th class="num-right">Specificity</th>
-                  <th class="num-right">F1 Score</th>
-                </tr>
-              </thead>
-              <tbody>
-                {vision_tbody}
-              </tbody>
-            </table>
+        <details class="appendix-drawer">
+          <summary>Appendix A &middot; Inspect V1 800-Casting Confusion Matrix &amp; 5-Profile Rim Ablation</summary>
+          <div class="appendix-body">
+            <figure class="figure-stage">
+              <div class="figure-frame">
+                <img src="../assets/vision/fig2_casting_sensitivity_and_confusion.png" alt="V1 800-image held-out confusion matrix and 5-profile sensitivity and rim ablation chart" loading="lazy" data-zoomable data-caption="V1 Baseline Benchmark (n=800): Removing the outer-rim gate (A1) boosts precision to 97.18% but drops recall by 13.37 pp.">
+                <span class="zoom-hint">Click to enlarge</span>
+              </div>
+              <figcaption class="fig-caption">
+                Across 5 V1 operating profiles (<code>C1&ndash;C4</code> &amp; <code>A1</code>), reducing glare false alarms severely hurts recall&mdash;proving threshold tuning alone could not solve V1.
+              </figcaption>
+            </figure>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table aria-label="V1 800-Image Held-Out Threshold Sensitivity Table">
+                <thead>
+                  <tr>
+                    <th>V1 Profile (n = 800)</th>
+                    <th class="num-right">TP</th>
+                    <th class="num-right">FP</th>
+                    <th class="num-right">TN</th>
+                    <th class="num-right">FN</th>
+                    <th class="num-right">Acc</th>
+                    <th class="num-right">Prec</th>
+                    <th class="num-right">Rec</th>
+                    <th class="num-right">Spec</th>
+                    <th class="num-right">F1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {vision_tbody}
+                </tbody>
+              </table>
+            </div>
           </div>
         </details>
       </div>
     </section>
 
-    <!-- SECTION 2: V1 -> V2 PERSONAL ITERATION THINKING -->
-    <section id="iteration-thinking" class="article-section">
+    <!-- ACT 02: THE OPTIMIZATION LOGIC (3 DECISIONS + DELTA MATRIX) -->
+    <section id="pivots" class="article-section">
       <div class="article-container">
-        <div class="section-label">Stage 02 &middot; Engineering Iteration &amp; Design Reasoning</div>
-        <h2>How I Engineered V2: Data Governance, Architecture Shift &amp; Guardrails</h2>
-        <p style="margin:0 0 1.35rem;font-size:0.93rem;color:var(--ink-secondary);">
-          To keep the V1 baseline intact for fair side-by-side evaluation, I created an isolated V2 codebase (<code>industrial-vision-qc-v2</code>) built on <strong><code>anomalib</code> v2 APIs</strong> (<code>Patchcore</code> &amp; <code>EfficientAd</code>) using raw Cartesian images (no polar unwrapping) and enforcing the shop-floor principle: <strong>one unmodified codebase, one isolated memory bank per part geometry</strong>.
-        </p>
+        <div class="section-label">02 &middot; Optimization Logic</div>
+        <h2>Three Engineering Pivots Behind V2</h2>
 
-        <div class="decision-grid">
-          <div class="decision-card">
-            <div class="decision-step">Decision 01 &middot; Data Audit &amp; pHash Pitfall</div>
-            <h3>Exposed Kaggle 300&times;300 Leakage &amp; Fixed Silhouette Collisions</h3>
+        <div class="pivot-rail">
+          <div class="pivot-card">
+            <div class="pivot-num">Pivot 01 &middot; Data Integrity</div>
+            <h3>Caught 100% Kaggle Leakage &amp; Fixed pHash Silhouette Collisions</h3>
             <p>
-              Running D4 rotation/flip-invariant 64-bit DCT pHash proved that Kaggle&apos;s pre-augmented <code>300&times;300</code> split suffers <strong>100.0%</strong> (<code>262/262</code>) good and <strong>98.68%</strong> (<code>447/453</code>) defect train/test leakage&mdash;so it was rejected outright. On raw <code>512&times;512</code>, I uncovered a subtle failure mode: global pHash at <code>dist &le; 6</code> flagged <strong>95.54%</strong> (<code>257/269</code>) of distinct good castings because circular ring silhouettes share nearly identical low-frequency DCT hashes. A 4-tier sweep (<code>dist = 0, 2, 4, 6</code>) resolved this by quarantining exact perceptual duplicates (<code>dist &le; 0</code>: 51 good + 2 defect), yielding <code>747</code> audited test parts.
+              D4 pHash proved Kaggle&apos;s <code>300&times;300</code> split had <strong>100% good / 98.7% defect leakage</strong> (rejected). On raw <code>512&times;512</code>, <code>dist &le; 6</code> falsely flagged <strong>95.5%</strong> of clean parts because circular rings share low-frequency hashes&mdash;so a 4-tier sweep locked <code>clean_v2</code> at exact perceptual duplicates (<code>dist &le; 0</code>, <code>747</code> audited test parts).
             </p>
           </div>
-          <div class="decision-card">
-            <div class="decision-step">Decision 02 &middot; Compute-vs-Safety Frontier</div>
-            <h3>Quantified the 256&times;256 vs. 512&times;512 Resolution Trade-Off</h3>
+          <div class="pivot-card">
+            <div class="pivot-num">Pivot 02 &middot; Architecture</div>
+            <h3>Raw Cartesian Anomalib v2 &mdash; One Bank per Part</h3>
             <p>
-              At <code>256&times;256</code>, Cartesian <code>Patchcore</code> cut casting miss rate from <code>8.85%</code> to <strong>2.26%</strong> in <code>39.55 ms</code> using <code>3.25 GB</code> VRAM (<code>97.19% F1</code>). Doubling input resolution to <code>512&times;512</code> crushed miss rate by another 83% to <strong>0.38%</strong> (just 1 missed defect out of 265, scoring <code>0.496</code> right on the <code>0.50</code> threshold), at the cost of <strong>11.4&times; latency</strong> (<code>450.16 ms</code>) and <strong>4.0&times; VRAM</strong> (<code>12.94 GB</code>)&mdash;giving manufacturing engineers a clear edge-vs-safety operating curve.
+              Replaced polar rules with unsupervised <code>Patchcore</code> &amp; <code>EfficientAd</code> on raw Cartesian images trained on normal parts only. Enforced strict per-part isolation (<strong>one unmodified pipeline, separate memory bank per SKU</strong>) so geometries never pollute each other.
             </p>
           </div>
-          <div class="decision-card">
-            <div class="decision-step">Decision 03 &middot; Zero-Rule Cross-Shape Transfer</div>
-            <h3>Proved Generalization Without Mixing Part Geometries</h3>
+          <div class="pivot-card">
+            <div class="pivot-num">Pivot 03 &middot; Compute Frontier</div>
+            <h3>Mapped 256 vs. 512 Safety-Latency Trade-Off</h3>
             <p>
-              Mixing heterogeneous parts into one memory bank blurs normal feature boundaries. Instead, I kept the exact same Cartesian <code>Patchcore 256&times;256</code> code unchanged and fit strictly separate memory banks for 3 non-circular <strong>MPDD</strong> metal parts&mdash;achieving <strong>1.0000 Image AUROC / 0.00% FPR</strong> on <code>metal_plate</code> and <strong>0.9714&ndash;0.9912 Pixel AUROC</strong> across all three shapes.
-            </p>
-          </div>
-          <div class="decision-card">
-            <div class="decision-step">Decision 04 &middot; Metrology De-Hallucination</div>
-            <h3>Pixel-Grounded JSON Schema + Regex Hallucination Blocker</h3>
-            <p>
-              <code>mask_to_json.py</code> extracts connected components from <code>pred_mask</code> &amp; <code>anomaly_map</code>, filters 1-px noise specks, and emits explicit <code>calibrated: false, mm_per_px: null, unit: &quot;px&quot;</code> metadata. <code>deepseek_qa_v2.py</code> pairs strict uncalibrated system prompts with a regex validator that blocks fabricated <code>mm</code>, <code>&plusmn;</code> tolerances, furnace <code>&deg;C</code>, and sand moisture <code>%</code>.
+              Benchmarked both resolutions head-to-head: <code>256&times;256</code> hits <code>2.26% FNR</code> in <strong>39.6 ms / 3.25 GB</strong>; doubling to <code>512&times;512</code> cuts FNR 83% further to <strong>0.38%</strong> (1 miss / 265), trading <code>11.4&times;</code> latency and <code>4.0&times;</code> VRAM.
             </p>
           </div>
         </div>
 
-        <div class="svg-stage">
-          <svg viewBox="0 0 960 132" role="img" aria-label="V2 shape-agnostic anomaly detection architecture from audited raw Cartesian image through Anomalib v2 PatchCore or EfficientAD, OpenCV connected-component JSON bridge, and de-hallucinated DeepSeek QA validator">
-            <rect x="8" y="20" width="154" height="88" rx="8" fill="#ffffff" stroke="#d4d0c5" stroke-width="1.5"/>
-            <text x="85" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#161615">1. Audited Input</text>
-            <text x="85" y="65" text-anchor="middle" font-size="10" fill="#43423e">Raw Cartesian Image</text>
-            <text x="85" y="81" text-anchor="middle" font-size="9.5" fill="#76746e">No Polar Unwrap &middot; D4 Audit</text>
-            <text x="85" y="96" text-anchor="middle" font-size="9.5" fill="#c2410c">Isolated Per-Part SKU</text>
-
-            <line x1="162" y1="64" x2="186" y2="64" stroke="#c2410c" stroke-width="2"/>
-            <polygon points="186,59 196,64 186,69" fill="#c2410c"/>
-
-            <rect x="198" y="20" width="194" height="88" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
-            <text x="295" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#161615">2. Anomalib v2 Model</text>
-            <text x="295" y="65" text-anchor="middle" font-size="10" fill="#c2410c">Patchcore (256/512) / EfficientAd</text>
-            <text x="295" y="81" text-anchor="middle" font-size="9.5" fill="#43423e">Normal-Only Memory Bank</text>
-            <text x="295" y="96" text-anchor="middle" font-size="9.5" fill="#76746e">batch.anomaly_map + pred_mask</text>
-
-            <line x1="392" y1="64" x2="416" y2="64" stroke="#c2410c" stroke-width="2"/>
-            <polygon points="416,59 426,64 416,69" fill="#c2410c"/>
-
-            <rect x="428" y="20" width="186" height="88" rx="8" fill="#ffffff" stroke="#d4d0c5" stroke-width="1.5"/>
-            <text x="521" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#161615">3. mask_to_json.py</text>
-            <text x="521" y="65" text-anchor="middle" font-size="10" fill="#43423e">Connected Components (OpenCV)</text>
-            <text x="521" y="81" text-anchor="middle" font-size="9.5" fill="#76746e">BBox &middot; Area Ratio &middot; Quadrant</text>
-            <text x="521" y="96" text-anchor="middle" font-size="9.5" fill="#b45309">calibrated: false &middot; unit: px</text>
-
-            <line x1="614" y1="64" x2="638" y2="64" stroke="#141413" stroke-width="2"/>
-            <polygon points="638,59 648,64 638,69" fill="#141413"/>
-
-            <rect x="650" y="20" width="302" height="88" rx="8" fill="#141413" stroke="#141413" stroke-width="1.5"/>
-            <text x="801" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f5f4ef">4. deepseek_qa_v2.py (De-Hallucinated)</text>
-            <text x="801" y="65" text-anchor="middle" font-size="10" fill="#fed7aa">Blocks fabricated mm / &plusmn; tol / &deg;C / moisture %</text>
-            <text x="801" y="81" text-anchor="middle" font-size="9.5" fill="#d4d0c5">Regex Post-Check + Unverified Hypothesis Tag</text>
-            <text x="801" y="96" text-anchor="middle" font-size="9.5" fill="#a8a29e">Env DEEPSEEK_API_KEY &middot; 9/9 Unit Tests</text>
-          </svg>
+        <div class="table-wrap compare-matrix">
+          <table aria-label="V1 to V2 Architectural Delta Matrix">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>V1 Baseline (Preserved Control)</th>
+                <th>V2 Upgrade (Isolated <code>industrial-vision-qc-v2</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Input Geometry</td>
+                <td>Dual-center Hough + Polar unwrap (circular only)</td>
+                <td class="v2-cell">Raw Cartesian images &mdash; zero geometric assumptions</td>
+              </tr>
+              <tr>
+                <td>Defect Modeling</td>
+                <td>1D angular median residual + hand-tuned rim gate</td>
+                <td class="v2-cell">Unsupervised <code>anomalib</code> v2 (<code>Patchcore</code> / <code>EfficientAd</code>, normal-only)</td>
+              </tr>
+              <tr>
+                <td>Multi-Part Scaling</td>
+                <td>Rewrite geometry rules per new part shape</td>
+                <td class="v2-cell">Zero code edits; isolate one memory bank per part SKU</td>
+              </tr>
+              <tr>
+                <td>LLM QA Output</td>
+                <td>Uncalibrated descriptors prone to mm hallucinations</td>
+                <td class="v2-cell"><code>mask_to_json.py</code> (<code>calibrated: false</code>) + regex anti-hallucination gate</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: V1 VS V2 BENCHMARK & VISUAL FAILURE DISCOVERY -->
-    <section id="v1-v2-results" class="article-section">
+    <!-- ACT 03: QUANTITATIVE PROOF & INTERACTIVE VISUAL EVIDENCE -->
+    <section id="proof" class="article-section">
       <div class="article-container">
-        <div class="section-label">Stage 03 &middot; Quantitative Comparison &amp; Failure-Case Discovery</div>
-        <h2>V1 vs. V2 Casting Benchmark &amp; What Inspecting V2 Errors Revealed</h2>
+        <div class="section-label">03 &middot; Quantitative Proof &amp; Visual Discovery</div>
+        <h2>V1 vs. V2 Results, Border-Padding Discovery &amp; Cross-Shape Proof</h2>
 
         <figure class="figure-stage">
           <div class="figure-frame">
-            <img src="../assets/vision/fig3_v1_vs_v2_iteration_benchmark.png" alt="Two-panel chart comparing V1 OpenCV Polar against V2 EfficientAD and PatchCore on circular castings, and MPDD cross-shape Image and Pixel AUROC" loading="lazy" data-zoomable data-caption="V1 vs. V2 Iteration Benchmark: Left compares F1, FNR (miss rate), and FPR (overkill) across V1 Polar and V2 Anomalib models; Right shows zero-rule MPDD cross-shape Image &amp; Pixel AUROC.">
+            <img src="../assets/vision/fig3_v1_vs_v2_iteration_benchmark.png" alt="Two-panel chart comparing V1 Polar vs V2 Anomalib on circular castings and MPDD cross-shape AUROC" loading="lazy" data-zoomable data-caption="Left: Circular castings F1, FNR (miss), and FPR (overkill) across V1 and V2 models. Right: Zero-code-change MPDD Image and Pixel AUROC across three non-circular metal shapes.">
             <span class="zoom-hint">Click to enlarge</span>
           </div>
           <figcaption class="fig-caption">
-            <strong>What this tells you:</strong> Replacing circular heuristics with Cartesian <code>Patchcore</code> lifts F1 from <code>90.2%</code> to <code>97.2%&ndash;97.8%</code>, cuts FNR from <code>8.85%</code> down to <code>0.38%</code>, and more than halves FPR, while transferring unchanged to three non-circular MPDD shapes above <code>97.1%</code> Pixel AUROC.
+            <strong>Takeaway:</strong> Switching to Cartesian <code>Patchcore</code> cuts casting miss rate from <code>8.85% &rarr; 0.38%</code> and more than halves overkill, while sustaining <strong>97.1%&ndash;99.1% Pixel AUROC</strong> across three unseen MPDD geometries with zero code edits.
           </figcaption>
         </figure>
 
         <div class="table-wrap">
-          <table aria-label="V1 vs V2 Circular Casting Unified Benchmark Table">
+          <table aria-label="Compact V1 vs V2 Circular Casting Benchmark">
             <thead>
               <tr>
-                <th>Model Configuration</th>
+                <th>Model</th>
                 <th class="num-right">n_test</th>
-                <th class="num-right">Acc</th>
                 <th class="num-right">F1</th>
                 <th class="num-right">FNR (Miss)</th>
                 <th class="num-right">FPR (Overkill)</th>
-                <th class="num-right">Img AUROC</th>
-                <th class="num-right">TP/TN/FP/FN</th>
-                <th class="num-right">Latency</th>
-                <th class="num-right">Peak VRAM</th>
+                <th class="num-right">Latency &middot; VRAM</th>
               </tr>
             </thead>
             <tbody>
-              {v1_v2_tbody}
+              {v1_v2_compact_tbody}
             </tbody>
           </table>
         </div>
         <p class="disclosure-note">
-          <strong>Required Split &amp; Hardware Disclosures:</strong> (1) V1 reflects the full <code>n = 800</code> held-out split (<code>269 good + 531 defect</code>). After quarantining 53 exact D4 perceptual duplicates (<code>747</code> images remaining), <code>anomalib</code> <code>Folder</code>&apos;s default <code>val_split_ratio = 0.5</code> produced <code>n = 374</code> (<code>109 good + 265 defect</code>) for V2 test evaluation. (2) <code>*V2 EfficientAD 256&times;256</code> was evaluated from a saved Lightning checkpoint (peak VRAM was not logged during checkpoint-only eval).
+          <strong>Split Disclosure:</strong> V1 reflects the full <code>n = 800</code> held-out split; V2 reflects <code>n = 374</code> (<code>109 good + 265 defect</code>) from <code>anomalib</code> <code>Folder</code>&apos;s default <code>val_split_ratio = 0.5</code> on the <code>747</code> audited <code>clean_v2</code> images. <code>*ckpt</code>: EfficientAD evaluated from checkpoint without VRAM logging.
         </p>
 
-        <figure class="figure-stage panel-card">
+        <!-- SINGLE HIGH-VALUE DIAGNOSTIC DISCOVERY -->
+        <figure class="figure-stage" style="margin-bottom:0.6rem;">
           <div class="figure-frame">
-            <img src="../assets/vision/v2_casting_v1fn_caught.jpg" alt="PatchCore 512 three-panel output on defective casting cast_def_0_4708.jpeg pinpointing the flange cavity with score 0.785" loading="lazy" data-zoomable data-caption="V2 PatchCore 512x512 on cast_def_0_4708.jpeg (score=0.785): Clean Cartesian localization on the flange cavity with zero polar unwrapping.">
+            <img src="../assets/vision/v2_casting_border_fp_insight.jpg" alt="PatchCore 512 false positive cast_ok_0_9591 showing cool blue zero anomaly on the casting surface while red activations appear strictly along outer border padding streaks" loading="lazy" data-zoomable data-caption="Root-Cause Insight (cast_ok_0_9591, y_true=0, score=0.645): Zero anomaly heat on the machined casting itself—every red blob sits on top/bottom background border-replication streaks.">
             <span class="zoom-hint">Click to enlarge</span>
           </div>
           <figcaption class="fig-caption">
-            <strong>Defect Localization Without Polar Rules (<code>cast_def_0_4708.jpeg</code>, <code>score = 0.785</code>):</strong> Raw Cartesian <code>Patchcore 512&times;512</code> suppresses concentric turning marks implicitly via patch memory matching and isolates the flange cavity cleanly.
+            <strong>What Inspecting V2&apos;s Remaining False Positives Revealed:</strong> On <code>cast_ok_0_9591</code> (<code>y_true = 0</code>), the metal casting itself stays completely cool blue&mdash;every red alarm comes from top/bottom frame-edge padding streaks. A simple 5% border crop in V3 eliminates these background triggers without breaking shape-agnosticism.
           </figcaption>
         </figure>
 
-        <figure class="figure-stage panel-card">
-          <div class="figure-frame">
-            <img src="../assets/vision/v2_casting_border_fp_insight.jpg" alt="PatchCore 512 false positive cast_ok_0_9591.jpeg showing cool blue zero anomaly on the casting surface while red activations appear strictly along top and bottom border padding streaks" loading="lazy" data-zoomable data-caption="Root-Cause Insight on V2 False Positives (cast_ok_0_9591.jpeg, y_true=0, score=0.645): The machined casting surface itself stays cool blue (zero error); red false activations sit strictly on outer background border-replication streaks.">
-            <span class="zoom-hint">Click to enlarge</span>
+        <!-- INTERACTIVE 4-TAB VISUAL INSPECTOR (REPLACES 4 STACKED WALLS!) -->
+        <div class="tab-stage" data-tab-group="v2-gallery">
+          <div class="tab-header">
+            <div style="font-size:0.86rem;font-weight:700;color:var(--ink);">Interactive Visual Proof &middot; Switch Part Geometry</div>
+            <div class="tab-bar" role="tablist" aria-label="Part geometry visual outputs">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="plate">Metal Plate (1.000 AUROC)</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tubes">Metal Tubes (0.988 Pix)</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="bracket">Black Bracket (0.971 Pix)</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="casting">Casting Cavity (V2 512)</button>
+            </div>
           </div>
-          <figcaption class="fig-caption">
-            <strong>Key Diagnostic Discovery Behind V2&apos;s Remaining FPR (<code>cast_ok_0_9591.jpeg</code>, <code>y_true = 0</code>, <code>score = 0.645</code>):</strong> Inspecting V2 false positives revealed <strong>zero anomaly heat on the metal casting itself</strong>&mdash;every red activation sits along top/bottom background border-replication streaks introduced during frame shifts. Adding a simple 5% border crop or foreground ROI mask in V3 eliminates these background triggers without re-introducing circular geometry assumptions.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
 
-    <!-- SECTION 4: MPDD CROSS-SHAPE GENERALIZATION -->
-    <section id="mpdd-cross-shape" class="article-section">
-      <div class="article-container">
-        <div class="section-label">Stage 04 &middot; Cross-Shape Generalization Proof</div>
-        <h2>Zero-Code-Change Validation Across 3 Non-Circular MPDD Metal Parts</h2>
-        <p style="margin:0 0 1.25rem;font-size:0.93rem;color:var(--ink-secondary);">
-          To prove V2 truly escaped V1&apos;s circular lock-in, the exact same Cartesian <code>Patchcore 256&times;256</code> routine ran independently on three isolated <strong>MPDD</strong> industrial metal geometries (separate memory bank per SKU, 100% pixel ground-truth mask parity):
-        </p>
-
-        <div class="table-wrap">
-          <table aria-label="MPDD Cross-Shape PatchCore 256x256 Verification Table">
-            <thead>
-              <tr>
-                <th>Isolated MPDD Category</th>
-                <th>Test Split</th>
-                <th class="num-right">Img AUROC</th>
-                <th class="num-right">Pixel AUROC</th>
-                <th class="num-right">Acc</th>
-                <th class="num-right">F1</th>
-                <th class="num-right">FNR</th>
-                <th class="num-right">FPR</th>
-                <th class="num-right">Latency (GPU)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {mpdd_tbody}
-            </tbody>
-          </table>
-        </div>
-
-        <figure class="figure-stage panel-card">
-          <div class="figure-frame">
-            <img src="../assets/vision/v2_mpdd_metal_plate.jpg" alt="PatchCore 256 localization on rectangular painted MPDD metal plate showing near-exact yellow ground truth and prediction overlap over rusted lower surface" loading="lazy" data-zoomable data-caption="MPDD metal_plate (1.0000 Image AUROC, 0.9912 Pixel AUROC, 0.00% FPR): Near-complete yellow GT/Prediction overlap over the corroded region while ignoring painted blue metal and mounting wire.">
-            <span class="zoom-hint">Click to enlarge</span>
-          </div>
-          <figcaption class="fig-caption">
-            <strong>1. Painted Steel Plate (<code>metal_plate</code> &mdash; 1.0000 Image AUROC, 0.9912 Pixel AUROC, 0.00% FPR):</strong> Near-complete yellow ground-truth/prediction overlap across the rusted lower region while ignoring the blue painted face and hanging wire.
-          </figcaption>
-        </figure>
-
-        <div class="panel-grid-2">
-          <figure class="figure-stage panel-card" style="margin:0;">
-            <div class="figure-frame">
-              <img src="../assets/vision/v2_mpdd_tubes.jpg" alt="PatchCore 256 localization on MPDD metal tubes isolating one crushed cylinder among a scattered cluster with score 1.000" loading="lazy" data-zoomable data-caption="MPDD tubes (0.9884 Pixel AUROC, score=1.000): Pinpoints the single crushed metallic tube inside a scattered multi-part pile on a textured mat.">
+          <div class="tab-panel active" data-panel="plate" role="tabpanel">
+            <div class="figure-frame" style="background:var(--surface);">
+              <img src="../assets/vision/v2_mpdd_metal_plate.jpg" alt="PatchCore 256 localization on rectangular MPDD metal plate showing near-exact yellow ground truth and prediction overlap" loading="lazy" data-zoomable data-caption="MPDD metal_plate: 1.0000 Image AUROC, 0.9912 Pixel AUROC, 0.00% FPR, 1.41% FNR (16.7 ms GPU).">
               <span class="zoom-hint">Click to enlarge</span>
             </div>
-            <figcaption class="fig-caption">
-              <strong>2. Scattered Metal Tubes (<code>tubes</code> &mdash; 0.9884 Pixel AUROC, <code>score = 1.000</code>):</strong> Isolates the single crushed cylinder among 10+ overlapping tubes on a ribbed conveyor surface.
-            </figcaption>
-          </figure>
-          <figure class="figure-stage panel-card" style="margin:0;">
-            <div class="figure-frame">
-              <img src="../assets/vision/v2_mpdd_bracket_black.jpg" alt="PatchCore 256 localization on bent black steel bracket in MPDD highlighting scratch and deformation defects" loading="lazy" data-zoomable data-caption="MPDD bracket_black (0.9714 Pixel AUROC, score=0.948): Localizes surface scratches and hole defects on a folded black sheet-metal bracket.">
+            <div class="tab-metrics">
+              <span class="tab-pill">Img AUROC: 1.0000</span>
+              <span class="tab-pill">Pixel AUROC: 0.9912</span>
+              <span class="tab-pill">FPR: 0.00%</span>
+              <span class="tab-pill">FNR: 1.41%</span>
+              <span class="tab-pill">16.7 ms (GPU)</span>
+            </div>
+            <p class="fig-caption" style="margin-bottom:0;">
+              <strong>Rectangular Painted Steel (<code>metal_plate</code>):</strong> Near-complete yellow GT/Pred overlap over the corroded lower half while ignoring blue paint and the hanging wire.
+            </p>
+          </div>
+
+          <div class="tab-panel" data-panel="tubes" role="tabpanel">
+            <div class="figure-frame" style="background:var(--surface);">
+              <img src="../assets/vision/v2_mpdd_tubes.jpg" alt="PatchCore 256 localization on MPDD metal tubes isolating one crushed cylinder among a scattered cluster" loading="lazy" data-zoomable data-caption="MPDD tubes: 0.9022 Image AUROC, 0.9884 Pixel AUROC, score=1.000 isolating the single crushed cylinder.">
               <span class="zoom-hint">Click to enlarge</span>
             </div>
-            <figcaption class="fig-caption">
-              <strong>3. Bent Sheet-Metal Bracket (<code>bracket_black</code> &mdash; 0.9714 Pixel AUROC, <code>score = 0.948</code>):</strong> Localizes scratches/deformations on a folded steel bracket where polar coordinates cannot exist.
-            </figcaption>
-          </figure>
+            <div class="tab-metrics">
+              <span class="tab-pill">Img AUROC: 0.9022</span>
+              <span class="tab-pill">Pixel AUROC: 0.9884</span>
+              <span class="tab-pill">F1: 87.32%</span>
+              <span class="tab-pill">25.4 ms (GPU)</span>
+            </div>
+            <p class="fig-caption" style="margin-bottom:0;">
+              <strong>Scattered Cylinders (<code>tubes</code>):</strong> Pinpoints the single crushed metallic tube inside a multi-part pile on a textured conveyor mat without segmentation heuristics.
+            </p>
+          </div>
+
+          <div class="tab-panel" data-panel="bracket" role="tabpanel">
+            <div class="figure-frame" style="background:var(--surface);">
+              <img src="../assets/vision/v2_mpdd_bracket_black.jpg" alt="PatchCore 256 localization on bent black steel bracket highlighting scratch and hole anomalies" loading="lazy" data-zoomable data-caption="MPDD bracket_black: 0.8856 Image AUROC, 0.9714 Pixel AUROC on bent sheet-metal bracket.">
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <div class="tab-metrics">
+              <span class="tab-pill">Img AUROC: 0.8856</span>
+              <span class="tab-pill">Pixel AUROC: 0.9714</span>
+              <span class="tab-pill">F1: 81.25%</span>
+              <span class="tab-pill">42.0 ms (GPU)</span>
+            </div>
+            <p class="fig-caption" style="margin-bottom:0;">
+              <strong>Bent Sheet-Metal Bracket (<code>bracket_black</code>):</strong> Localizes surface scratches/holes on a folded non-circular bracket where V1 polar unwrapping cannot run.
+            </p>
+          </div>
+
+          <div class="tab-panel" data-panel="casting" role="tabpanel">
+            <div class="figure-frame" style="background:var(--surface);">
+              <img src="../assets/vision/v2_casting_v1fn_caught.jpg" alt="PatchCore 512 localization on defective pump casting cast_def_0_4708 pinpointing flange cavity" loading="lazy" data-zoomable data-caption="Casting cast_def_0_4708.jpeg (PatchCore 512, score=0.785): Clean Cartesian localization ignoring concentric turning grooves.">
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <div class="tab-metrics">
+              <span class="tab-pill">Score: 0.785 (FAIL)</span>
+              <span class="tab-pill">PatchCore 512&times;512</span>
+              <span class="tab-pill">Zero Polar Unwrap</span>
+            </div>
+            <p class="fig-caption" style="margin-bottom:0;">
+              <strong>Machined Pump Casting (<code>cast_def_0_4708</code>):</strong> Implicitly suppresses circular lathe grooves via patch memory matching and isolates the flange cavity directly in Cartesian space.
+            </p>
+          </div>
         </div>
+
+        <details class="appendix-drawer">
+          <summary>Appendix B &middot; Full 10-Column Casting Table &amp; Complete MPDD Metrics</summary>
+          <div class="appendix-body">
+            <div class="table-wrap">
+              <table aria-label="Full 10-Column V1 vs V2 Casting Benchmark">
+                <thead>
+                  <tr>
+                    <th>Model Configuration</th>
+                    <th class="num-right">n</th>
+                    <th class="num-right">Acc</th>
+                    <th class="num-right">F1</th>
+                    <th class="num-right">FNR</th>
+                    <th class="num-right">FPR</th>
+                    <th class="num-right">AUROC</th>
+                    <th class="num-right">TP/TN/FP/FN</th>
+                    <th class="num-right">Latency</th>
+                    <th class="num-right">VRAM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {v1_v2_full_tbody}
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table aria-label="Full MPDD Cross-Shape PatchCore 256x256 Table">
+                <thead>
+                  <tr>
+                    <th>Isolated MPDD Category</th>
+                    <th>Test Split</th>
+                    <th class="num-right">Img AUROC</th>
+                    <th class="num-right">Pixel AUROC</th>
+                    <th class="num-right">Acc</th>
+                    <th class="num-right">F1</th>
+                    <th class="num-right">FNR</th>
+                    <th class="num-right">FPR</th>
+                    <th class="num-right">Latency</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {mpdd_tbody}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- SECTION 5: DE-HALLUCINATED QA LAYER -->
-    <section id="agent" class="article-section">
+    <!-- ACT 04: DE-HALLUCINATION GUARDRAIL & HONEST V3 NEXT STEPS -->
+    <section id="guardrail" class="article-section">
       <div class="article-container">
-        <div class="section-label">Stage 05 &middot; Grounded LLM Decision Layer</div>
-        <h2>Closing Metrology Hallucination: <code>mask_to_json.py</code> &rarr; <code>deepseek_qa_v2.py</code></h2>
-        <p style="margin:0;font-size:0.92rem;color:var(--ink-secondary);">
-          In V1, passing uncalibrated pixel descriptors to DeepSeek occasionally generated fabricated millimeter tolerances (<code>&gt;0.8 mm</code>) and unmeasured sand-moisture targets. V2 enforces a two-layer contract verified by automated unit tests:
-        </p>
-        <div class="memo-grid">
-          <div class="memo-item">
-            <strong>1. Pixel-Grounded JSON Bridge</strong>
-            <code>mask_to_json.py</code> extracts connected regions from <code>pred_mask</code> &amp; <code>anomaly_map</code>, filters 1-px noise specks, sorts by peak score, and emits explicit <code>calibrated: false</code>, <code>mm_per_px: null</code>, <code>unit: &quot;px&quot;</code> metadata.
+        <div class="section-label">04 &middot; Safety Guardrail &amp; V3 Roadmap</div>
+        <h2>Closing LLM Metrology Hallucination &amp; Honest Limits</h2>
+
+        <div class="guardrail-grid">
+          <div class="guardrail-card blocked">
+            <span class="status-badge fail">Blocked &middot; 5 Violations</span>
+            <p class="guardrail-quote">&ldquo;Detected a 0.8 mm crack (&plusmn;0.1 mm tolerance); furnace temp 1420 &deg;C, sand moisture 4.2%.&rdquo;</p>
+            <p class="guardrail-note"><strong>Why rejected:</strong> When <code>calibrated: false</code> (<code>mm_per_px: null</code>), <code>deepseek_qa_v2.py</code>&apos;s regex validator catches fabricated physical dimensions, tolerances, and unmeasured foundry telemetry.</p>
           </div>
-          <div class="memo-item">
-            <strong>2. Hallucinated Draft (Blocked)</strong>
-            Any uncalibrated response mentioning <code>&quot;0.8 mm (&plusmn;0.1 mm), furnace temp 1420 &deg;C, sand moisture 4.2%&quot;</code> is rejected by <code>validate_qa_response()</code> with <strong><code>passed: false</code> (5 violations)</strong>.
-          </div>
-          <div class="memo-item">
-            <strong>3. Grounded Triage Note (Passed)</strong>
-            Restricts numbers strictly to observed pixel area, frame ratio, spatial quadrant, and score, framing causes explicitly as <em>&ldquo;unverified shop-floor hypotheses requiring physical inspection&rdquo;</em> (<strong><code>passed: true</code>, 0 violations</strong>).
+          <div class="guardrail-card passed">
+            <span class="status-badge pass">Passed &middot; 0 Violations</span>
+            <p class="guardrail-quote">&ldquo;FAIL (score 0.9421): 2 pixel regions totaling 352 px (0.54% of frame) in lower_right &amp; upper_left. Unverified shop-floor hypothesis: surface cavity.&rdquo;</p>
+            <p class="guardrail-note"><strong>V2 contract:</strong> <code>mask_to_json.py</code> strips 1-px noise, reports pure pixel area/quadrant/score, and isolates root causes as unverified hypotheses (<strong>9/9 offline unit tests passing</strong>).</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- SECTION 6: HONEST LIMITATIONS & REPRODUCIBILITY -->
-    <section id="tradeoffs" class="article-section">
-      <div class="article-container">
-        <div class="section-label">Engineering Honesty &amp; Reproducibility</div>
-        <h2>Honest Limitations &amp; V3 Production Roadmap</h2>
         <div class="tradeoff-box" style="margin-bottom:1.35rem;">
-          <strong>Verified Gaps &amp; Next Engineering Steps:</strong>
+          <strong>Honest Gaps &amp; V3 Next Steps:</strong>
           <ul>
-            <li><strong>Uncalibrated Default Thresholds on Small MPDD Good Splits:</strong> Despite <code>0.9714&ndash;0.9884</code> Pixel AUROC, default F1-adaptive thresholding on just 32 normal test images yielded <code>31.25%</code> FPR on <code>bracket_black</code> and <code>34.38%</code> on <code>tubes</code>. Production deployment requires fixing operating thresholds on a dedicated validation split at a target FPR ceiling.</li>
-            <li><strong>Background Border Padding Streaks on Castings:</strong> Inspecting V2 false positives showed the casting metal itself was clean while outer border-replication padding fired alarms; adding a lightweight foreground/border ROI crop in V3 directly addresses the remaining <code>8.26%&ndash;10.09%</code> FPR.</li>
-            <li><strong>Edge CPU Deployment Parity:</strong> V1 still leads raw CPU speed (<code>10.24 ms</code> vs. V2 GPU <code>39.55 ms</code>); exporting <code>EfficientAd</code> to ONNX/TensorRT and evaluating a two-stage V1-trigger &rarr; V2-verifier cascade is the next latency optimization milestone.</li>
+            <li><strong>MPDD small-sample threshold calibration:</strong> Default F1-adaptive thresholds on 32-image normal splits caused high FPR on <code>bracket_black</code> (<code>31.25%</code>) and <code>tubes</code> (<code>34.38%</code>) despite <code>0.971&ndash;0.988</code> Pixel AUROC &rarr; fix thresholds on a dedicated validation split.</li>
+            <li><strong>Border-padding ROI crop:</strong> Masking the outer 5% frame border directly targets V2&apos;s casting FPs without losing shape generality.</li>
+            <li><strong>Edge CPU deployment:</strong> V1 still leads raw CPU speed (<code>10.2 ms</code> vs. V2 GPU <code>39.6 ms</code>) &rarr; export <code>EfficientAd</code> to ONNX for CPU/edge latency benchmarking.</li>
           </ul>
         </div>
 
@@ -815,7 +867,6 @@ def render_vision_page(vision_tbody: str, v1_v2_tbody: str, mpdd_tbody: str) -> 
           <div class="flagship-cta">
             <a class="btn btn-primary" href="https://github.com/Coderplayer66/industrial-vision-qc-v2" target="_blank" rel="noopener">V2 Repository &nearr;</a>
             <a class="btn" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">V1 Baseline &nearr;</a>
-            <a class="btn" href="https://coderplayer66.github.io/industrial-vision-qc/" target="_blank" rel="noopener">V1 Live Demo &nearr;</a>
           </div>
         </div>
 
@@ -836,6 +887,25 @@ def render_vision_page(vision_tbody: str, v1_v2_tbody: str, mpdd_tbody: str) -> 
 
 {render_footer()}
   <script src="../assets/lightbox.js"></script>
+  <script>
+    document.querySelectorAll('[data-tab-group]').forEach(function (group) {{
+      var buttons = group.querySelectorAll('.tab-btn');
+      var panels = group.querySelectorAll('.tab-panel');
+      buttons.forEach(function (btn) {{
+        btn.addEventListener('click', function () {{
+          var target = btn.getAttribute('data-tab');
+          buttons.forEach(function (b) {{
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          }});
+          panels.forEach(function (p) {{
+            p.classList.toggle('active', p.getAttribute('data-panel') === target);
+          }});
+        }});
+      }});
+    }});
+  </script>
 </body>
 </html>
 """
@@ -1382,13 +1452,16 @@ def main() -> None:
     fin = flex_summary["financial_outcomes"]
 
     vision_tbody = build_vision_table(vision_rows)
-    v1_v2_tbody = build_v1_vs_v2_table(v2_bench)
+    v1_v2_compact_tbody = build_v1_vs_v2_compact_table(v2_bench)
+    v1_v2_full_tbody = build_v1_vs_v2_table(v2_bench)
     mpdd_tbody = build_mpdd_table(v2_mpdd)
     flex_tbody = build_flexsim_table(flex_rows)
 
     outputs = {
         DOCS_DIR / "index.html": render_index(fin),
-        PROJECTS_DIR / "casting-vision-qa.html": render_vision_page(vision_tbody, v1_v2_tbody, mpdd_tbody),
+        PROJECTS_DIR / "casting-vision-qa.html": render_vision_page(
+            vision_tbody, v1_v2_compact_tbody, v1_v2_full_tbody, mpdd_tbody
+        ),
         PROJECTS_DIR / "raspberry-pi-edge-cps.html": render_rpi_page(),
         PROJECTS_DIR / "flexsim-factory-des.html": render_flexsim_page(fin, flex_tbody),
     }
