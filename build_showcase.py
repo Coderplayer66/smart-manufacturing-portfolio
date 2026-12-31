@@ -179,8 +179,8 @@ def render_index(fin: dict) -> str:
         <div class="flagship-stack">
           <!-- Card 01 -->
           <article class="flagship-card">
-            <a class="flagship-media contain-frame" href="projects/casting-vision-qa.html" aria-label="Open Case Study 01: Metal Casting Machine Vision QA">
-              <img src="assets/vision/fig1_real_casting_aoi_pipeline.png" alt="Four-stage OpenCV polar unwrap inspection strip isolating defects on a real 512x512 metal pump casting">
+            <a class="flagship-media" href="projects/casting-vision-qa.html" aria-label="Open Case Study 01: Metal Casting Machine Vision QA">
+              <img src="assets/covers/cover_01_casting_vision.png" alt="Side-by-side optical inspection comparison showing PASS clean pump impeller and FAIL pinhole defect localization">
             </a>
             <div class="flagship-body">
               <div>
@@ -229,7 +229,7 @@ def render_index(fin: dict) -> str:
           <!-- Card 02 -->
           <article class="flagship-card">
             <a class="flagship-media" href="projects/raspberry-pi-edge-cps.html" aria-label="Open Case Study 02: Raspberry Pi 5 + Hailo-8L Prototype">
-              <img src="assets/rpi/rpi_hailo_detection_30fps.jpg" alt="Live Raspberry Pi 5 camera feed running Hailo-8L NPU object detection at 30.01 FPS">
+              <img src="assets/covers/cover_02_rpi_edge_hw.png" alt="Macro hardware bento showing Raspberry Pi 5 with lit Sense HAT v2 RGB LED matrix, Hailo-8L PCIe NPU chip, and SPI PN532 NFC HAT">
             </a>
             <div class="flagship-body">
               <div>
@@ -277,8 +277,8 @@ def render_index(fin: dict) -> str:
 
           <!-- Card 03 -->
           <article class="flagship-card">
-            <a class="flagship-media align-left" href="projects/flexsim-factory-des.html" aria-label="Open Case Study 03: FlexSim 3D DES Factory Model">
-              <img src="assets/flexsim/flexsim_3d_digital_twin.png" alt="FlexSim 3D discrete-event factory simulation showing dual ASRS racks and workstation utilization state bars">
+            <a class="flagship-media" href="projects/flexsim-factory-des.html" aria-label="Open Case Study 03: FlexSim 3D DES Factory Model">
+              <img src="assets/covers/cover_03_flexsim_des.png" alt="Clean FlexSim 3D discrete-event factory viewport showing dual ASRS racks, robotic metal line, fabric line, and final assembly">
             </a>
             <div class="flagship-body">
               <div>
@@ -413,6 +413,7 @@ def render_vision_page(vision_tbody: str) -> str:
       </div>
     </section>
 
+    <div class="article-body">
     <section id="visual-proof" class="article-section">
       <div class="article-container">
         <div class="section-label">Visual Evidence &middot; Click Any Figure to Enlarge</div>
@@ -488,31 +489,31 @@ def render_vision_page(vision_tbody: str) -> str:
         <div class="svg-stage">
           <svg viewBox="0 0 960 128" role="img" aria-label="Vision and AI Agent pipeline from raw 512x512 casting image through Hough localization, polar unwrap, angular residual filtering, and DeepSeek V3 QA agent output">
             <rect x="8" y="20" width="142" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="79" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1. Optical Input</text>
+            <text x="79" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">1. Optical Input</text>
             <text x="79" y="67" text-anchor="middle" font-size="10.5" fill="#475569">512x512 Grayscale</text>
             <text x="79" y="83" text-anchor="middle" font-size="10.5" fill="#64748b">CLAHE Normalization</text>
 
-            <line x1="150" y1="63" x2="174" y2="63" stroke="#0369a1" stroke-width="2"/>
-            <polygon points="174,58 184,63 174,68" fill="#0369a1"/>
+            <line x1="150" y1="63" x2="174" y2="63" stroke="#c2410c" stroke-width="2"/>
+            <polygon points="174,58 184,63 174,68" fill="#c2410c"/>
 
             <rect x="186" y="20" width="166" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="269" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2. Dual-Center Unwrap</text>
+            <text x="269" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">2. Dual-Center Unwrap</text>
             <text x="269" y="67" text-anchor="middle" font-size="10.5" fill="#475569">Hough Rim + Bore Fit</text>
             <text x="269" y="83" text-anchor="middle" font-size="10.5" fill="#64748b">Cartesian to Polar (&theta;, r)</text>
 
-            <line x1="352" y1="63" x2="376" y2="63" stroke="#0369a1" stroke-width="2"/>
-            <polygon points="376,58 386,63 376,68" fill="#0369a1"/>
+            <line x1="352" y1="63" x2="376" y2="63" stroke="#c2410c" stroke-width="2"/>
+            <polygon points="376,58 386,63 376,68" fill="#c2410c"/>
 
-            <rect x="388" y="20" width="178" height="86" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
-            <text x="477" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3. Angular Residual AOI</text>
-            <text x="477" y="67" text-anchor="middle" font-size="10.5" fill="#0369a1">1D Median Lathe Removal</text>
+            <rect x="388" y="20" width="178" height="86" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+            <text x="477" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">3. Angular Residual AOI</text>
+            <text x="477" y="67" text-anchor="middle" font-size="10.5" fill="#c2410c">1D Median Lathe Removal</text>
             <text x="477" y="83" text-anchor="middle" font-size="10.5" fill="#475569">+ Outer-Rim Notch Gate</text>
 
-            <line x1="566" y1="63" x2="590" y2="63" stroke="#0369a1" stroke-width="2"/>
-            <polygon points="590,58 600,63 590,68" fill="#0369a1"/>
+            <line x1="566" y1="63" x2="590" y2="63" stroke="#c2410c" stroke-width="2"/>
+            <polygon points="590,58 600,63 590,68" fill="#c2410c"/>
 
             <rect x="602" y="20" width="164" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="684" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">4. Verdict &amp; Metrics</text>
+            <text x="684" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">4. Verdict &amp; Metrics</text>
             <text x="684" y="67" text-anchor="middle" font-size="10.5" fill="#475569">PASS / FAIL + BBoxes</text>
             <text x="684" y="83" text-anchor="middle" font-size="10.5" fill="#64748b">10.2 ms/img (Single CPU)</text>
 
@@ -520,7 +521,7 @@ def render_vision_page(vision_tbody: str) -> str:
             <polygon points="790,58 800,63 790,68" fill="#b45309"/>
 
             <rect x="802" y="20" width="150" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-            <text x="877" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">5. DeepSeek Agent</text>
+            <text x="877" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">5. DeepSeek Agent</text>
             <text x="877" y="67" text-anchor="middle" font-size="10.5" fill="#b45309">Root-Cause QA Memo</text>
             <text x="877" y="83" text-anchor="middle" font-size="10.5" fill="#475569">Streamlit + JSON Batch</text>
           </svg>
@@ -625,6 +626,7 @@ def render_vision_page(vision_tbody: str) -> str:
         </nav>
       </div>
     </section>
+    </div>
   </main>
 
 {render_footer()}
@@ -694,6 +696,7 @@ def render_rpi_page() -> str:
       </div>
     </section>
 
+    <div class="article-body">
     <section id="hardware-proof" class="article-section">
       <div class="article-container">
         <div class="section-label">Hardware Evidence &middot; Click Any Photo to Enlarge</div>
@@ -772,35 +775,35 @@ def render_rpi_page() -> str:
         <h2>Multi-Bus Subsystem Topology (Raspberry Pi 5 Host)</h2>
         <div class="svg-stage">
           <svg viewBox="0 0 960 190" role="img" aria-label="Raspberry Pi 5 multi-bus subsystem topology isolating PCIe Hailo-8L NPU, MIPI CSI-2 Camera V2, SPI0 PN532 NFC HAT, and I2C1 Sense HAT v2">
-            <rect x="355" y="42" width="250" height="106" rx="10" fill="#0f172a" stroke="#0f172a"/>
+            <rect x="355" y="42" width="250" height="106" rx="10" fill="#161615" stroke="#161615"/>
             <text x="480" y="74" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Raspberry Pi 5 (ARM64)</text>
-            <text x="480" y="95" text-anchor="middle" font-size="11" fill="#bae6fd">Python 3.12 &middot; RP1 I/O Controller</text>
+            <text x="480" y="95" text-anchor="middle" font-size="11" fill="#fed7aa">Python 3.12 &middot; RP1 I/O Controller</text>
             <text x="480" y="114" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Modular Subsystems &middot; Hysteresis FSM</text>
             <text x="480" y="132" text-anchor="middle" font-size="10.5" fill="#94a3b8">Hardware-Agnostic Pytest / Mock CI</text>
 
-            <rect x="16" y="16" width="246" height="68" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
-            <text x="139" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Hailo-8L AI HAT+ (Edge NPU)</text>
-            <text x="139" y="59" text-anchor="middle" font-size="10.5" fill="#0369a1">Model Zoo (.hef): 30.01 / 20.00 FPS</text>
+            <rect x="16" y="16" width="246" height="68" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+            <text x="139" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">Hailo-8L AI HAT+ (Edge NPU)</text>
+            <text x="139" y="59" text-anchor="middle" font-size="10.5" fill="#c2410c">Model Zoo (.hef): 30.01 / 20.00 FPS</text>
             <text x="139" y="74" text-anchor="middle" font-size="10" fill="#475569">PCIe Offload Throughput Baseline</text>
-            <line x1="262" y1="54" x2="355" y2="74" stroke="#0284c7" stroke-width="2"/>
-            <text x="308" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">PCIe Bus</text>
+            <line x1="262" y1="54" x2="355" y2="74" stroke="#c2410c" stroke-width="2"/>
+            <text x="308" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">PCIe Bus</text>
 
             <rect x="16" y="106" width="246" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="139" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Camera Module V2 (IMX219)</text>
+            <text x="139" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">Camera Module V2 (IMX219)</text>
             <text x="139" y="149" text-anchor="middle" font-size="10.5" fill="#475569">1280&times;960 QR / Code-128 (pyzbar)</text>
             <text x="139" y="164" text-anchor="middle" font-size="10" fill="#64748b">Live Video Feed for Hailo-8L NPU</text>
             <line x1="262" y1="138" x2="355" y2="116" stroke="#475569" stroke-width="2"/>
             <text x="308" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">MIPI CSI-2</text>
 
             <rect x="698" y="16" width="246" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-            <text x="821" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Waveshare PN532 NFC HAT</text>
+            <text x="821" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">Waveshare PN532 NFC HAT</text>
             <text x="821" y="59" text-anchor="middle" font-size="10.5" fill="#b45309">13.56 MHz ISO14443A UID Polling</text>
             <text x="821" y="74" text-anchor="middle" font-size="10" fill="#475569">Isolated SPI: CS=GPIO 4 &middot; RST=GPIO 20</text>
             <line x1="605" y1="74" x2="698" y2="54" stroke="#d97706" stroke-width="2"/>
             <text x="651" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">4-Wire SPI0</text>
 
             <rect x="698" y="106" width="246" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="821" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Sense HAT v2 + GPIO 17</text>
+            <text x="821" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">Sense HAT v2 + GPIO 17</text>
             <text x="821" y="149" text-anchor="middle" font-size="10.5" fill="#475569">HTS221 &middot; LPS25H &middot; 9-DoF IMU &middot; Color</text>
             <text x="821" y="164" text-anchor="middle" font-size="10" fill="#64748b">ATTINY88 8&times;8 RGB LED Matrix</text>
             <line x1="605" y1="116" x2="698" y2="138" stroke="#475569" stroke-width="2"/>
@@ -907,6 +910,7 @@ def render_rpi_page() -> str:
         </nav>
       </div>
     </section>
+    </div>
   </main>
 
 {render_footer()}
@@ -976,6 +980,7 @@ def render_flexsim_page(fin: dict, flex_tbody: str) -> str:
       </div>
     </section>
 
+    <div class="article-body">
     <section id="simulation-view" class="article-section">
       <div class="article-container">
         <div class="section-label">Simulation Evidence &middot; Click Any Figure to Enlarge</div>
@@ -1038,57 +1043,57 @@ def render_flexsim_page(fin: dict, flex_tbody: str) -> str:
         <div class="svg-stage">
           <svg viewBox="0 0 960 212" role="img" aria-label="FlexSim four-subsystem folding frame and fabric production line topology converging into Pre-Assembly and Final Assembly">
             <rect x="14" y="14" width="132" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-            <text x="80" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Source 1 (Tubes)</text>
-            <text x="80" y="52" text-anchor="middle" font-size="9.5" fill="#0369a1">lognormal2 &middot; 100% Prod.</text>
+            <text x="80" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#161615">Source 1 (Tubes)</text>
+            <text x="80" y="52" text-anchor="middle" font-size="9.5" fill="#c2410c">lognormal2 &middot; 100% Prod.</text>
 
             <line x1="146" y1="39" x2="170" y2="39" stroke="#475569" stroke-width="1.8"/>
             <rect x="170" y="14" width="132" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-            <text x="236" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Cut &rarr; Weld</text>
+            <text x="236" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#161615">Cut &rarr; Weld</text>
             <text x="236" y="52" text-anchor="middle" font-size="9.5" fill="#475569">41.11% &middot; 29.45% Active</text>
 
             <line x1="302" y1="39" x2="326" y2="39" stroke="#d97706" stroke-width="1.8"/>
             <rect x="326" y="14" width="154" height="50" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
-            <text x="403" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Painting + Dry Rack</text>
+            <text x="403" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#161615">Painting + Dry Rack</text>
             <text x="403" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">78.34% Active (Peak)</text>
 
             <rect x="14" y="82" width="132" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-            <text x="80" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Source 2 (Fabric)</text>
-            <text x="80" y="120" text-anchor="middle" font-size="9.5" fill="#0369a1">pareto(20,20) &middot; 100%</text>
+            <text x="80" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#161615">Source 2 (Fabric)</text>
+            <text x="80" y="120" text-anchor="middle" font-size="9.5" fill="#c2410c">pareto(20,20) &middot; 100%</text>
 
             <line x1="146" y1="107" x2="170" y2="107" stroke="#475569" stroke-width="1.8"/>
-            <rect x="170" y="82" width="150" height="50" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4"/>
-            <text x="245" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Fabric Cutting</text>
-            <text x="245" y="120" text-anchor="middle" font-size="9.5" fill="#0369a1">55.00% Active</text>
+            <rect x="170" y="82" width="150" height="50" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+            <text x="245" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#161615">Fabric Cutting</text>
+            <text x="245" y="120" text-anchor="middle" font-size="9.5" fill="#c2410c">55.00% Active</text>
 
             <line x1="320" y1="107" x2="346" y2="107" stroke="#475569" stroke-width="1.8"/>
             <rect x="346" y="82" width="134" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-            <text x="413" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Sewing Station</text>
+            <text x="413" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#161615">Sewing Station</text>
             <text x="413" y="120" text-anchor="middle" font-size="9.5" fill="#475569">poisson(8) &middot; 38.00%</text>
 
             <rect x="14" y="150" width="132" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-            <text x="80" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Source 3 (Parts)</text>
-            <text x="80" y="188" text-anchor="middle" font-size="9.5" fill="#0369a1">exponential(21) &middot; 100%</text>
+            <text x="80" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#161615">Source 3 (Parts)</text>
+            <text x="80" y="188" text-anchor="middle" font-size="9.5" fill="#c2410c">exponential(21) &middot; 100%</text>
 
-            <line x1="146" y1="175" x2="170" y2="175" stroke="#0284c7" stroke-width="1.8"/>
-            <rect x="170" y="150" width="310" height="50" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
-            <text x="325" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Dual High-Bay Racks + 2 Dedicated ASRS Cranes</text>
-            <text x="325" y="188" text-anchor="middle" font-size="9.5" fill="#0369a1">4.0 m/s, 3.0 m/s&sup2; &middot; Rack Staging Queues Cap = 100</text>
+            <line x1="146" y1="175" x2="170" y2="175" stroke="#c2410c" stroke-width="1.8"/>
+            <rect x="170" y="150" width="310" height="50" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+            <text x="325" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#161615">Dual High-Bay Racks + 2 Dedicated ASRS Cranes</text>
+            <text x="325" y="188" text-anchor="middle" font-size="9.5" fill="#c2410c">4.0 m/s, 3.0 m/s&sup2; &middot; Rack Staging Queues Cap = 100</text>
 
             <line x1="480" y1="39" x2="544" y2="96" stroke="#475569" stroke-width="1.8"/>
             <line x1="480" y1="107" x2="544" y2="107" stroke="#475569" stroke-width="1.8"/>
-            <line x1="480" y1="175" x2="544" y2="118" stroke="#0284c7" stroke-width="1.8"/>
+            <line x1="480" y1="175" x2="544" y2="118" stroke="#c2410c" stroke-width="1.8"/>
 
             <rect x="544" y="76" width="156" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="622" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Pre-Assembly</text>
+            <text x="622" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#161615">Pre-Assembly</text>
             <text x="622" y="120" text-anchor="middle" font-size="10" fill="#475569">normal(9,2) &middot; 43.80% Active</text>
 
             <line x1="700" y1="107" x2="730" y2="107" stroke="#d97706" stroke-width="2"/>
             <polygon points="730,102 740,107 730,112" fill="#d97706"/>
 
-            <rect x="742" y="64" width="204" height="86" rx="8" fill="#0f172a" stroke="#0f172a"/>
+            <rect x="742" y="64" width="204" height="86" rx="8" fill="#161615" stroke="#161615"/>
             <text x="844" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Final Assembly + 5 Operators</text>
             <text x="844" y="111" text-anchor="middle" font-size="10.5" fill="#fcd34d">67.86% Active &middot; Dispatcher1</text>
-            <text x="844" y="130" text-anchor="middle" font-size="10.5" fill="#bae6fd">Sim. Surplus: +{fin['simulated_operating_surplus']:,} units ({fin['model_operating_margin_pct']:.2f}%)</text>
+            <text x="844" y="130" text-anchor="middle" font-size="10.5" fill="#fed7aa">Sim. Surplus: +{fin['simulated_operating_surplus']:,} units ({fin['model_operating_margin_pct']:.2f}%)</text>
           </svg>
         </div>
       </div>
@@ -1152,6 +1157,7 @@ def render_flexsim_page(fin: dict, flex_tbody: str) -> str:
         </nav>
       </div>
     </section>
+    </div>
   </main>
 
 {render_footer()}

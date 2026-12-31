@@ -68,6 +68,7 @@
       </div>
     </section>
 
+    <div class="article-body">
     <section id="visual-proof" class="article-section">
       <div class="article-container">
         <div class="section-label">Visual Evidence &middot; Click Any Figure to Enlarge</div>
@@ -143,31 +144,31 @@
         <div class="svg-stage">
           <svg viewBox="0 0 960 128" role="img" aria-label="Vision and AI Agent pipeline from raw 512x512 casting image through Hough localization, polar unwrap, angular residual filtering, and DeepSeek V3 QA agent output">
             <rect x="8" y="20" width="142" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="79" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1. Optical Input</text>
+            <text x="79" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">1. Optical Input</text>
             <text x="79" y="67" text-anchor="middle" font-size="10.5" fill="#475569">512x512 Grayscale</text>
             <text x="79" y="83" text-anchor="middle" font-size="10.5" fill="#64748b">CLAHE Normalization</text>
 
-            <line x1="150" y1="63" x2="174" y2="63" stroke="#0369a1" stroke-width="2"/>
-            <polygon points="174,58 184,63 174,68" fill="#0369a1"/>
+            <line x1="150" y1="63" x2="174" y2="63" stroke="#c2410c" stroke-width="2"/>
+            <polygon points="174,58 184,63 174,68" fill="#c2410c"/>
 
             <rect x="186" y="20" width="166" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="269" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2. Dual-Center Unwrap</text>
+            <text x="269" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">2. Dual-Center Unwrap</text>
             <text x="269" y="67" text-anchor="middle" font-size="10.5" fill="#475569">Hough Rim + Bore Fit</text>
             <text x="269" y="83" text-anchor="middle" font-size="10.5" fill="#64748b">Cartesian to Polar (&theta;, r)</text>
 
-            <line x1="352" y1="63" x2="376" y2="63" stroke="#0369a1" stroke-width="2"/>
-            <polygon points="376,58 386,63 376,68" fill="#0369a1"/>
+            <line x1="352" y1="63" x2="376" y2="63" stroke="#c2410c" stroke-width="2"/>
+            <polygon points="376,58 386,63 376,68" fill="#c2410c"/>
 
-            <rect x="388" y="20" width="178" height="86" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
-            <text x="477" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3. Angular Residual AOI</text>
-            <text x="477" y="67" text-anchor="middle" font-size="10.5" fill="#0369a1">1D Median Lathe Removal</text>
+            <rect x="388" y="20" width="178" height="86" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+            <text x="477" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">3. Angular Residual AOI</text>
+            <text x="477" y="67" text-anchor="middle" font-size="10.5" fill="#c2410c">1D Median Lathe Removal</text>
             <text x="477" y="83" text-anchor="middle" font-size="10.5" fill="#475569">+ Outer-Rim Notch Gate</text>
 
-            <line x1="566" y1="63" x2="590" y2="63" stroke="#0369a1" stroke-width="2"/>
-            <polygon points="590,58 600,63 590,68" fill="#0369a1"/>
+            <line x1="566" y1="63" x2="590" y2="63" stroke="#c2410c" stroke-width="2"/>
+            <polygon points="590,58 600,63 590,68" fill="#c2410c"/>
 
             <rect x="602" y="20" width="164" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="684" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">4. Verdict &amp; Metrics</text>
+            <text x="684" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">4. Verdict &amp; Metrics</text>
             <text x="684" y="67" text-anchor="middle" font-size="10.5" fill="#475569">PASS / FAIL + BBoxes</text>
             <text x="684" y="83" text-anchor="middle" font-size="10.5" fill="#64748b">10.2 ms/img (Single CPU)</text>
 
@@ -175,7 +176,7 @@
             <polygon points="790,58 800,63 790,68" fill="#b45309"/>
 
             <rect x="802" y="20" width="150" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-            <text x="877" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">5. DeepSeek Agent</text>
+            <text x="877" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">5. DeepSeek Agent</text>
             <text x="877" y="67" text-anchor="middle" font-size="10.5" fill="#b45309">Root-Cause QA Memo</text>
             <text x="877" y="83" text-anchor="middle" font-size="10.5" fill="#475569">Streamlit + JSON Batch</text>
           </svg>
@@ -284,6 +285,7 @@
         </nav>
       </div>
     </section>
+    </div>
   </main>
 
   <footer id="contact" class="site-footer">

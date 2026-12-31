@@ -67,6 +67,7 @@
       </div>
     </section>
 
+    <div class="article-body">
     <section id="hardware-proof" class="article-section">
       <div class="article-container">
         <div class="section-label">Hardware Evidence &middot; Click Any Photo to Enlarge</div>
@@ -145,35 +146,35 @@
         <h2>Multi-Bus Subsystem Topology (Raspberry Pi 5 Host)</h2>
         <div class="svg-stage">
           <svg viewBox="0 0 960 190" role="img" aria-label="Raspberry Pi 5 multi-bus subsystem topology isolating PCIe Hailo-8L NPU, MIPI CSI-2 Camera V2, SPI0 PN532 NFC HAT, and I2C1 Sense HAT v2">
-            <rect x="355" y="42" width="250" height="106" rx="10" fill="#0f172a" stroke="#0f172a"/>
+            <rect x="355" y="42" width="250" height="106" rx="10" fill="#161615" stroke="#161615"/>
             <text x="480" y="74" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Raspberry Pi 5 (ARM64)</text>
-            <text x="480" y="95" text-anchor="middle" font-size="11" fill="#bae6fd">Python 3.12 &middot; RP1 I/O Controller</text>
+            <text x="480" y="95" text-anchor="middle" font-size="11" fill="#fed7aa">Python 3.12 &middot; RP1 I/O Controller</text>
             <text x="480" y="114" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Modular Subsystems &middot; Hysteresis FSM</text>
             <text x="480" y="132" text-anchor="middle" font-size="10.5" fill="#94a3b8">Hardware-Agnostic Pytest / Mock CI</text>
 
-            <rect x="16" y="16" width="246" height="68" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
-            <text x="139" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Hailo-8L AI HAT+ (Edge NPU)</text>
-            <text x="139" y="59" text-anchor="middle" font-size="10.5" fill="#0369a1">Model Zoo (.hef): 30.01 / 20.00 FPS</text>
+            <rect x="16" y="16" width="246" height="68" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+            <text x="139" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">Hailo-8L AI HAT+ (Edge NPU)</text>
+            <text x="139" y="59" text-anchor="middle" font-size="10.5" fill="#c2410c">Model Zoo (.hef): 30.01 / 20.00 FPS</text>
             <text x="139" y="74" text-anchor="middle" font-size="10" fill="#475569">PCIe Offload Throughput Baseline</text>
-            <line x1="262" y1="54" x2="355" y2="74" stroke="#0284c7" stroke-width="2"/>
-            <text x="308" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">PCIe Bus</text>
+            <line x1="262" y1="54" x2="355" y2="74" stroke="#c2410c" stroke-width="2"/>
+            <text x="308" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">PCIe Bus</text>
 
             <rect x="16" y="106" width="246" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="139" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Camera Module V2 (IMX219)</text>
+            <text x="139" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">Camera Module V2 (IMX219)</text>
             <text x="139" y="149" text-anchor="middle" font-size="10.5" fill="#475569">1280&times;960 QR / Code-128 (pyzbar)</text>
             <text x="139" y="164" text-anchor="middle" font-size="10" fill="#64748b">Live Video Feed for Hailo-8L NPU</text>
             <line x1="262" y1="138" x2="355" y2="116" stroke="#475569" stroke-width="2"/>
             <text x="308" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">MIPI CSI-2</text>
 
             <rect x="698" y="16" width="246" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-            <text x="821" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Waveshare PN532 NFC HAT</text>
+            <text x="821" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">Waveshare PN532 NFC HAT</text>
             <text x="821" y="59" text-anchor="middle" font-size="10.5" fill="#b45309">13.56 MHz ISO14443A UID Polling</text>
             <text x="821" y="74" text-anchor="middle" font-size="10" fill="#475569">Isolated SPI: CS=GPIO 4 &middot; RST=GPIO 20</text>
             <line x1="605" y1="74" x2="698" y2="54" stroke="#d97706" stroke-width="2"/>
             <text x="651" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">4-Wire SPI0</text>
 
             <rect x="698" y="106" width="246" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <text x="821" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Sense HAT v2 + GPIO 17</text>
+            <text x="821" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#161615">Sense HAT v2 + GPIO 17</text>
             <text x="821" y="149" text-anchor="middle" font-size="10.5" fill="#475569">HTS221 &middot; LPS25H &middot; 9-DoF IMU &middot; Color</text>
             <text x="821" y="164" text-anchor="middle" font-size="10" fill="#64748b">ATTINY88 8&times;8 RGB LED Matrix</text>
             <line x1="605" y1="116" x2="698" y2="138" stroke="#475569" stroke-width="2"/>
@@ -280,6 +281,7 @@
         </nav>
       </div>
     </section>
+    </div>
   </main>
 
   <footer id="contact" class="site-footer">
