@@ -12,6 +12,7 @@ Usage:
 from __future__ import annotations
 
 import csv
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -30,6 +31,16 @@ BASE_URL = "https://coderplayer66.github.io/smart-manufacturing-portfolio"
 FONT_HEAD = """  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">"""
+
+
+def asset_version(rel_path: str) -> str:
+    """Short content hash for cache-busting static CSS/JS across Safari & GitHub Pages."""
+    data = (DOCS_DIR / rel_path).read_bytes()
+    return hashlib.sha256(data).hexdigest()[:8]
+
+
+CSS_VER = asset_version("assets/style.css")
+JS_VER = asset_version("assets/lightbox.js")
 
 
 def load_vision_rows() -> list[dict[str, str]]:
@@ -239,7 +250,7 @@ def render_index(fin: dict) -> str:
   <meta property="og:type" content="website">
   <meta property="og:url" content="{BASE_URL}/">
 {FONT_HEAD}
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v={CSS_VER}">
 </head>
 <body>
   <header class="topbar">
@@ -445,7 +456,7 @@ def render_vision_page(
   <title>Case Study 01: Metal Surface AOI (V1 &rarr; V2) | Zhikang Xu</title>
   <meta name="description" content="Engineering evolution from V1 OpenCV Polar AOI (90.21% F1, 8.85% FNR) to V2 shape-agnostic Anomalib PatchCore (97.78% F1, 0.38% FNR, MPDD cross-shape proof &amp; de-hallucinated QA).">
 {FONT_HEAD}
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v={CSS_VER}">
 </head>
 <body>
 {render_subpage_header("casting-vision-qa")}
@@ -859,7 +870,7 @@ def render_vision_page(
   </main>
 
 {render_footer("editorial-container")}
-  <script src="../assets/lightbox.js"></script>
+  <script src="../assets/lightbox.js?v={JS_VER}"></script>
 </body>
 </html>
 """
@@ -874,7 +885,7 @@ def render_rpi_page() -> str:
   <title>Case Study 02: Raspberry Pi 5 + Hailo-8L Edge CPS | Zhikang Xu</title>
   <meta name="description" content="Multi-bus hardware validation on Raspberry Pi 5 + Hailo-8L AI HAT+ (30.01 FPS Model Zoo baseline), SPI-isolated PN532 NFC polling, 1.5 C hysteresis thermal control, and hardware-agnostic mock tests.">
 {FONT_HEAD}
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v={CSS_VER}">
 </head>
 <body>
 {render_subpage_header("raspberry-pi-edge-cps")}
@@ -1141,7 +1152,7 @@ def render_rpi_page() -> str:
   </main>
 
 {render_footer("editorial-container")}
-  <script src="../assets/lightbox.js"></script>
+  <script src="../assets/lightbox.js?v={JS_VER}"></script>
 </body>
 </html>
 """
@@ -1156,7 +1167,7 @@ def render_flexsim_page(fin: dict, flex_tbody: str) -> str:
   <title>Case Study 03: FlexSim 3D DES Factory Model | Zhikang Xu</title>
   <meta name="description" content="FlexSim 3D discrete-event production line simulation with dual ASRS cranes, 7 stochastic workstations, 0% source blocking, and +69,942 simulation currency units operating surplus across a 50,400 s dual-shift window.">
 {FONT_HEAD}
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v={CSS_VER}">
 </head>
 <body>
 {render_subpage_header("flexsim-factory-des")}
@@ -1389,7 +1400,7 @@ def render_flexsim_page(fin: dict, flex_tbody: str) -> str:
   </main>
 
 {render_footer("editorial-container")}
-  <script src="../assets/lightbox.js"></script>
+  <script src="../assets/lightbox.js?v={JS_VER}"></script>
 </body>
 </html>
 """

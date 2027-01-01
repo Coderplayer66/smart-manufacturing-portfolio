@@ -275,6 +275,7 @@ table {
 .flagship-card {
   display: grid;
   grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+  align-items: stretch;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -292,7 +293,9 @@ table {
   display: flex;
   align-items: center;
   justify-content: center;
+  align-self: stretch;
   height: 100%;
+  min-height: 100%;
   padding: 1.5rem;
   background: var(--oat);
   border-right: 1px solid var(--line);
