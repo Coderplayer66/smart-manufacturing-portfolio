@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zhikang Xu | Machine Vision, Edge AI Hardware &amp; Factory Simulation</title>
-  <meta name="description" content="Focused engineering portfolio of Zhikang Xu featuring iterative industrial AOI (V1 OpenCV Polar to V2 Anomalib PatchCore 97.78% F1 / 0.38% FNR + MPDD cross-shape proof), Raspberry Pi 5 + Hailo-8L multi-bus edge sensing, and FlexSim 3D DES factory modeling.">
+  <meta name="description" content="Engineering portfolio of Zhikang Xu featuring iterative industrial AOI (V1 OpenCV Polar to V2 Anomalib PatchCore 97.78% F1 / 0.38% FNR + MPDD cross-shape proof), Raspberry Pi 5 + Hailo-8L multi-bus edge sensing, and FlexSim 3D DES factory modeling.">
   <meta property="og:title" content="Zhikang Xu | Machine Vision, Edge AI Hardware &amp; Factory Simulation">
   <meta property="og:description" content="Three verifiable engineering case studies across computer-vision inspection, embedded edge-AI hardware, and 3D discrete-event production simulation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://coderplayer66.github.io/smart-manufacturing-portfolio/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <span>Zhikang Xu</span>
-        <span class="brand-sub">/ Engineering Portfolio</span>
-      </a>
+      <a class="brand" href="#top">Zhikang Xu</a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#projects">Projects</a>
-        <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio" target="_blank" rel="noopener">GitHub</a>
+        <a href="#work">Work</a>
+        <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:zhikangxu66@gmail.com">Email</a>
       </nav>
@@ -30,53 +30,50 @@
   <main id="top">
     <section class="hub-hero">
       <div class="container">
-        <span class="eyebrow">Hardware &middot; Computer Vision &middot; Smart Manufacturing</span>
-        <h1>Machine Vision, Edge AI Hardware &amp; Factory Simulation</h1>
+        <span class="eyebrow">Hardware &middot; Machine Vision &middot; Smart Manufacturing</span>
+        <h1>Machine vision, edge sensing, and production simulation.</h1>
         <p class="hub-lead">
-          Selected engineering prototypes bridging physical sensing hardware, automated optical inspection, and discrete-event production modeling &mdash; each backed by executable code, offline tests, and reproducible benchmarks.
+          Selected engineering prototypes bridging physical sensing hardware, iterative optical inspection, and discrete-event factory modeling &mdash; backed by open code, offline tests, and reproducible benchmarks.
         </p>
         <div class="hub-actions">
-          <a class="btn btn-primary" href="#projects">View 3 Case Studies &darr;</a>
-          <a class="btn" href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub (@Coderplayer66)</a>
-          <a class="btn" href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+          <a class="btn-pill" href="#work">Explore selected work &darr;</a>
+          <a class="btn-subtle" href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub (@Coderplayer66) &nearr;</a>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="projects-section" aria-labelledby="projects-heading">
+    <section id="work" class="projects-section" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-bar">
-          <h2 id="projects-heading">Selected Case Studies</h2>
-          <p>Click any project to inspect system schematics, full test tables, and engineering trade-offs.</p>
+          <h2 id="work-heading">Selected Work</h2>
         </div>
 
         <div class="flagship-stack">
-          <!-- Card 01 -->
+          <!-- Case Study 01 -->
           <article class="flagship-card">
-            <a class="flagship-media" href="projects/casting-vision-qa.html" aria-label="Open Case Study 01: Iterative Metal Surface AOI (V1 to V2)">
-              <img src="assets/covers/cover_01_casting_vision.png" alt="Side-by-side optical inspection comparison showing PASS clean pump impeller and FAIL pinhole defect localization">
+            <a class="flagship-media" href="projects/casting-vision-qa.html" aria-label="Read Case Study 01: Metal Surface AOI (V1 to V2)">
+              <img src="assets/covers/cover_01_casting_vision.png" alt="Side-by-side optical inspection showing clean PASS and defective FAIL pump impeller localization">
             </a>
             <div class="flagship-body">
               <div>
-                <div class="flagship-meta">
-                  <span class="flagship-index">01 &middot; Iterative Machine Vision (V1 &rarr; V2)</span>
-                  <span class="flagship-scope">Casting AOI + 3 MPDD Shapes</span>
+                <div class="flagship-kicker">
+                  <span class="flagship-index">01 &middot; Iterative Computer Vision</span>
+                  <span class="flagship-stack-line">OpenCV &rarr; Anomalib v2 &middot; DeepSeek</span>
                 </div>
-                <h3><a href="projects/casting-vision-qa.html">Metal Surface AOI &amp; De-Hallucinated QA Agent (OpenCV &rarr; Anomalib v2)</a></h3>
+                <h3><a href="projects/casting-vision-qa.html">Metal Surface AOI: From Polar Rules to Shape-Agnostic Anomaly Detection</a></h3>
                 <p class="flagship-summary">
-                  Preserved V1 polar-unwrap CPU baseline (90.21% F1, 10.2 ms), audited dataset leakage, and built an isolated shape-agnostic V2 PatchCore/EfficientAD pipeline cutting miss rate to 0.38% and generalizing across 3 MPDD metal shapes.
+                  Preserved the 10.2 ms CPU polar baseline, audited dataset leakage, and engineered an isolated PatchCore/EfficientAD pipeline cutting miss rate to 0.38% and generalizing across 3 MPDD metal shapes.
                 </p>
               </div>
 
               <div class="metric-strip" aria-label="Key Vision Metrics">
                 <div>
-                  <div class="metric-item-val">97.78%</div>
+                  <div class="metric-item-val">97.8%</div>
                   <div class="metric-item-lbl">V2 PatchCore F1</div>
                 </div>
                 <div>
-                  <div class="metric-item-val">0.38% FNR</div>
-                  <div class="metric-item-lbl">vs. 8.85% in V1</div>
+                  <div class="metric-item-val">0.38%</div>
+                  <div class="metric-item-lbl">Miss Rate (vs. 8.85% V1)</div>
                 </div>
                 <div>
                   <div class="metric-item-val">0.991</div>
@@ -84,86 +81,72 @@
                 </div>
               </div>
 
-              <div>
-                <div class="tag-row">
-                  <span class="tag">OpenCV (V1)</span>
-                  <span class="tag">Anomalib v2</span>
-                  <span class="tag">PatchCore</span>
-                  <span class="tag">MPDD Cross-Shape</span>
-                  <span class="tag">DeepSeek Guardrail</span>
-                </div>
-                <div class="flagship-cta" style="margin-top:0.7rem;">
-                  <a class="btn btn-primary" href="projects/casting-vision-qa.html">Read V1 &rarr; V2 Study &rarr;</a>
-                  <a class="btn btn-ghost" href="https://github.com/Coderplayer66/industrial-vision-qc-v2" target="_blank" rel="noopener">V2 Code &nearr;</a>
-                  <a class="btn btn-ghost" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">V1 Baseline &nearr;</a>
+              <div class="flagship-foot">
+                <a class="read-link" href="projects/casting-vision-qa.html">Read V1 &rarr; V2 study <span class="arrow">&rarr;</span></a>
+                <div class="code-links">
+                  <a href="https://github.com/Coderplayer66/industrial-vision-qc-v2" target="_blank" rel="noopener">V2 Code &nearr;</a>
+                  <a href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">V1 Baseline &nearr;</a>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Card 02 -->
+          <!-- Case Study 02 -->
           <article class="flagship-card">
-            <a class="flagship-media" href="projects/raspberry-pi-edge-cps.html" aria-label="Open Case Study 02: Raspberry Pi 5 + Hailo-8L Prototype">
-              <img src="assets/covers/cover_02_rpi_edge_hw.png" alt="Macro hardware bento showing Raspberry Pi 5 with lit Sense HAT v2 RGB LED matrix, Hailo-8L PCIe NPU chip, and SPI PN532 NFC HAT">
+            <a class="flagship-media" href="projects/raspberry-pi-edge-cps.html" aria-label="Read Case Study 02: Raspberry Pi 5 + Hailo-8L Prototype">
+              <img src="assets/covers/cover_02_rpi_edge_hw.png" alt="Hardware bench showing Raspberry Pi 5 with Sense HAT v2 LED matrix, Hailo-8L PCIe NPU, and SPI PN532 NFC HAT">
             </a>
             <div class="flagship-body">
               <div>
-                <div class="flagship-meta">
+                <div class="flagship-kicker">
                   <span class="flagship-index">02 &middot; Edge AI &amp; Embedded Sensing</span>
-                  <span class="flagship-scope">Multi-Bus Hardware Validation</span>
+                  <span class="flagship-stack-line">Raspberry Pi 5 &middot; Hailo-8L &middot; SPI / I2C</span>
                 </div>
                 <h3><a href="projects/raspberry-pi-edge-cps.html">Raspberry Pi 5 + Hailo-8L Multi-Bus Sensing &amp; Edge NPU</a></h3>
                 <p class="flagship-summary">
-                  Modular hardware validation combining Hailo-8L Model Zoo PCIe/CSI-2 throughput benchmarking, I2C-to-SPI bus contention isolation on PN532 NFC, QR/Barcode decoding, and hysteresis thermal control backed by mocked offline tests.
+                  Modular hardware validation combining 30.01 FPS Hailo-8L PCIe/CSI-2 throughput benchmarking, I2C-to-SPI bus contention isolation on PN532 NFC, and hysteresis thermal control backed by mocked offline tests.
                 </p>
               </div>
 
               <div class="metric-strip" aria-label="Key Embedded Metrics">
                 <div>
-                  <div class="metric-item-val">30.01 FPS</div>
-                  <div class="metric-item-lbl">Model Zoo NPU</div>
+                  <div class="metric-item-val">30.0 FPS</div>
+                  <div class="metric-item-lbl">Hailo-8L Detection</div>
                 </div>
                 <div>
-                  <div class="metric-item-val">SPI0 Bus</div>
-                  <div class="metric-item-lbl">NFC Isolation</div>
+                  <div class="metric-item-val">SPI0</div>
+                  <div class="metric-item-lbl">PN532 Bus Isolation</div>
                 </div>
                 <div>
-                  <div class="metric-item-val">1.5&deg;C Band</div>
-                  <div class="metric-item-lbl">Hysteresis + Mock CI</div>
+                  <div class="metric-item-val">1.5&deg;C</div>
+                  <div class="metric-item-lbl">0-Chatter Deadband</div>
                 </div>
               </div>
 
-              <div>
-                <div class="tag-row">
-                  <span class="tag">Raspberry Pi 5</span>
-                  <span class="tag">Hailo-8L NPU</span>
-                  <span class="tag">SPI / I2C / GPIO</span>
-                  <span class="tag">Sense HAT v2</span>
-                  <span class="tag">Mock Unit Tests</span>
-                </div>
-                <div class="flagship-cta" style="margin-top:0.7rem;">
-                  <a class="btn btn-primary" href="projects/raspberry-pi-edge-cps.html">Read Case Study &rarr;</a>
-                  <a class="btn btn-ghost" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/tree/main/raspberry-pi-cps/src" target="_blank" rel="noopener">Scripts &nearr;</a>
-                  <a class="btn btn-ghost" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/raspberry-pi-cps/tests/test_cps_logic.py" target="_blank" rel="noopener">Tests &nearr;</a>
+              <div class="flagship-foot">
+                <a class="read-link" href="projects/raspberry-pi-edge-cps.html">Read case study <span class="arrow">&rarr;</span></a>
+                <div class="code-links">
+                  <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/tree/main/raspberry-pi-cps/src" target="_blank" rel="noopener">Scripts &nearr;</a>
+                  <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/raspberry-pi-cps/tests/test_cps_logic.py" target="_blank" rel="noopener">Tests &nearr;</a>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Card 03 -->
+          <!-- Case Study 03 -->
           <article class="flagship-card">
-            <a class="flagship-media" href="projects/flexsim-factory-des.html" aria-label="Open Case Study 03: FlexSim 3D DES Factory Model">
-              <img src="assets/covers/cover_03_flexsim_des.png" alt="Clean FlexSim 3D discrete-event factory viewport showing dual ASRS racks, robotic metal line, fabric line, and final assembly">
+            <a class="flagship-media" href="projects/flexsim-factory-des.html" aria-label="Read Case Study 03: FlexSim 3D DES Factory Model">
+              <img src="assets/covers/cover_03_flexsim_des.png" alt="FlexSim 3D discrete-event factory model showing dual ASRS racks, robotic metal line, fabric line, and final assembly">
             </a>
             <div class="flagship-body">
               <div>
-                <div class="flagship-meta">
+                <div class="flagship-kicker">
                   <span class="flagship-index">03 &middot; 3D Discrete-Event Simulation</span>
-                  <span class="flagship-scope">50,400 s Dual-Shift Window</span>
+                  <span class="flagship-stack-line">FlexSim DES &middot; Dual-ASRS &middot; Queueing</span>
                 </div>
                 <h3><a href="projects/flexsim-factory-des.html">Folding-Frame Production Line 3D DES Model in FlexSim</a></h3>
                 <p class="flagship-summary">
-                  Digital-twin-ready 3D discrete-event factory model uniting tubular frame fabrication, fabric sewing, dual rack-dedicated ASRS cranes, and 7 stochastic workstations to eliminate blocking and evaluate cost-capacity tiers.
+                  Digital-twin-ready 3D discrete-event factory model uniting tubular frame fabrication, fabric sewing, dual rack-dedicated ASRS cranes, and 7 stochastic stations across a 50,400 s operating window.
                 </p>
               </div>
 
@@ -173,26 +156,20 @@
                   <div class="metric-item-lbl">Sim. Surplus (Units)</div>
                 </div>
                 <div>
-                  <div class="metric-item-val">0% Blocked</div>
-                  <div class="metric-item-lbl">All 3 Material Sources</div>
+                  <div class="metric-item-val">0%</div>
+                  <div class="metric-item-lbl">Source Blocking</div>
                 </div>
                 <div>
-                  <div class="metric-item-val">61.68%</div>
+                  <div class="metric-item-val">61.7%</div>
                   <div class="metric-item-lbl">Direct Model Margin</div>
                 </div>
               </div>
 
-              <div>
-                <div class="tag-row">
-                  <span class="tag">FlexSim 3D DES</span>
-                  <span class="tag">Dual-ASRS Cranes</span>
-                  <span class="tag">Stochastic Queueing</span>
-                  <span class="tag">Bottleneck Analysis</span>
-                </div>
-                <div class="flagship-cta" style="margin-top:0.7rem;">
-                  <a class="btn btn-primary" href="projects/flexsim-factory-des.html">Read Case Study &rarr;</a>
-                  <a class="btn btn-ghost" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/flexsim-digital-twin/station_parameters_and_utilization.csv" target="_blank" rel="noopener">Station CSV &nearr;</a>
-                  <a class="btn btn-ghost" href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/flexsim-digital-twin/simulation_results_summary.json" target="_blank" rel="noopener">Ledger JSON &nearr;</a>
+              <div class="flagship-foot">
+                <a class="read-link" href="projects/flexsim-factory-des.html">Read case study <span class="arrow">&rarr;</span></a>
+                <div class="code-links">
+                  <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/flexsim-digital-twin/station_parameters_and_utilization.csv" target="_blank" rel="noopener">Station CSV &nearr;</a>
+                  <a href="https://github.com/Coderplayer66/smart-manufacturing-portfolio/blob/main/flexsim-digital-twin/simulation_results_summary.json" target="_blank" rel="noopener">Ledger JSON &nearr;</a>
                 </div>
               </div>
             </div>
@@ -201,20 +178,20 @@
       </div>
     </section>
 
-    <section class="principles-section" aria-label="Engineering Evidence Standards">
+    <section class="principles-section" aria-label="Engineering Principles">
       <div class="container">
         <div class="principles-grid">
           <div class="principle-item">
-            <h3>Reproducible Benchmarks</h3>
-            <p>Every reported metric maps directly to an executable Python script, hardware-agnostic unit test, or structured CSV/JSON ledger in GitHub.</p>
+            <h3>Reproducible by default</h3>
+            <p>Every reported metric maps directly to an executable Python script, hardware-agnostic unit test, or structured CSV/JSON ledger on GitHub.</p>
           </div>
           <div class="principle-item">
-            <h3>Hardware &amp; Plant Evidence</h3>
-            <p>All visuals come directly from real submersible pump castings, physical Raspberry Pi 5 + Hailo-8L hardware benches, and FlexSim simulation runs.</p>
+            <h3>Grounded in real artifacts</h3>
+            <p>All visuals come straight from factory pump castings, MPDD metal parts, physical Raspberry Pi 5 + Hailo-8L benches, and FlexSim runs.</p>
           </div>
           <div class="principle-item">
-            <h3>Explicit Scope &amp; Trade-offs</h3>
-            <p>Each case study states exact benchmark boundaries, false-positive failure modes, and what is required for factory-floor deployment.</p>
+            <h3>Honest about boundaries</h3>
+            <p>Each study documents exact evaluation splits, false-positive root causes, and what remains before shop-floor deployment.</p>
           </div>
         </div>
       </div>
@@ -224,7 +201,7 @@
   <footer id="contact" class="site-footer">
     <div class="container footer-inner">
       <div class="footer-copy">
-        <strong>Zhikang Xu</strong> &middot; Hardware, Machine Vision &amp; Smart Manufacturing Portfolio
+        <strong>Zhikang Xu</strong> &middot; Hardware, Machine Vision &amp; Smart Manufacturing
       </div>
       <div class="footer-links" aria-label="Contact Links">
         <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
